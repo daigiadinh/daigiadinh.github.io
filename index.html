@@ -1532,19 +1532,31 @@ function buocMot(){
     + '<button class="nut-chot" id="vs-tim">Tìm</button>'
     + '<div class="lo-sai" id="vs-loi"></div><div class="kq-sao" id="vs-kq"></div></div>';
   $("#vs-bat").onclick = buocHai;
-  $("#vs-mo-ns").onclick = function(){ $("#the-sao").style.display = ""; this.style.display = "none"; $("#vs-ng").focus(); };
+  $("#vs-mo-ns").onclick = function(){ $("#the-sao").style.display = ""; this.style.display = "none"; $("#the-sao").scrollIntoView({behavior:"smooth", block:"end"}); };
   $("#vs-tim").onclick = timTheoNgay;
 }
 function nutSao(x){ x = typeof x === "string" ? P[x] : x; return '<button data-sao="'+x.id+'">'+av(x.id)+'<span>'+x.n+'<small>'+nhanNguoi(x.id)+'</small></span></button>'; }
 function ganSao(noi){ noi.querySelectorAll("[data-sao]").forEach(function(b){ b.onclick = function(){ hienSao(b.dataset.sao); }; }); }
+/* Những người không vào bằng ngày sinh (vào theo nhà) — tránh trùng ngày */
+var KHONG_VAO_NS = ["hung"];
 function timTheoNgay(){
   var d = +$("#vs-ng").value, m = +$("#vs-th").value, loi = $("#vs-loi"), kq = $("#vs-kq");
   if (!d || !m){ loi.textContent = "Chọn ngày và tháng sinh của bạn."; var t = $("#the-sao"); t.classList.remove("rung"); void t.offsetWidth; t.classList.add("rung"); return; }
-  var ds = D.filter(function(x){ if (x.mat || !x.ns) return false; var p = x.ns.split("/"); return +p[0] === d && +p[1] === m; });
+  var ds = D.filter(function(x){ if (x.mat || !x.ns || KHONG_VAO_NS.indexOf(x.id) >= 0) return false; var p = x.ns.split("/"); return +p[0] === d && +p[1] === m; });
   loi.textContent = "";
-  if (ds.length === 1){ hienSao(ds[0].id); return; }
-  if (ds.length > 1){ kq.innerHTML = '<p>Có '+ds.length+' người sinh ngày '+d+'/'+m+'. Bạn là ai?</p>' + ds.map(nutSao).join(""); ganSao(kq); return; }
-  kq.innerHTML = '<p>Ngày '+d+'/'+m+' chưa có trong dữ liệu nhà mình. Bấm "Tìm vì sao của bạn" để tìm theo tên hoặc theo nhà, rồi gửi ngày sinh vào nhóm để lần sau vào nhanh hơn.</p>';
+  if (ds.length === 1){ vaoNha(ds[0].id); return; }
+  var h = '<div class="bang"><button class="lui" id="ve-cong">← Quay lại</button>';
+  if (ds.length > 1){
+    h += '<h3>Có '+ds.length+' người sinh ngày '+d+'/'+m+'</h3><p>Bạn là ai? Chạm vào tên của bạn để vào nhà.</p>' + ds.map(function(x){ return '<button class="nguoi" data-vao-ns="'+x.id+'">'+av(x.id)+'<span class="t">'+x.n+'<small>'+nhanNguoi(x.id)+'</small></span></button>'; }).join("");
+  } else {
+    h += '<h3>Chưa thấy ngày '+d+'/'+m+'</h3><p>Ngày sinh này chưa có trong dữ liệu nhà mình. Bạn tìm theo nhà nhé, rồi gửi ngày sinh vào nhóm để lần sau vào nhanh hơn.</p><button class="nut-chot" id="sang-nha">Tìm theo nhà</button>';
+  }
+  h += '</div>';
+  $("#buoc").innerHTML = h;
+  $("#ve-cong").onclick = buocMot;
+  var sn = $("#sang-nha"); if (sn) sn.onclick = buocHai;
+  $("#buoc").querySelectorAll("[data-vao-ns]").forEach(function(b){ b.onclick = function(){ vaoNha(b.dataset.vaoNs); }; });
+  $("#buoc").scrollIntoView({behavior:"smooth", block:"end"});
 }
 function hienSao(id){
   var x = P[id];
@@ -1769,10 +1781,15 @@ function veTuongNho(){
 }
 
 /* ===== LỜI CHÀO THEO THỜI GIAN, NGÀY ĐẶC BIỆT ===== */
-function xungHo(id){ // cách trang gọi người đang xem: người lớn tuổi thì kính trọng
-  var x = P[id], g = doi(id);
-  if (g <= 4) return (x.g === "f" ? "bà " : "ông ") + x.s;
-  return x.s;
+/* Lời chào xưng hô theo người làm trang (anh Hùng) gọi người đang xem: "chị Hiền", "bác Bách", "bố"… */
+var CHU_TRANG = "hung";
+function xungHo(id){
+  var x = P[id];
+  if (id === CHU_TRANG || !P[CHU_TRANG]) return x.s;
+  var r = goiLa(CHU_TRANG, id);
+  if (r.k === "x") return x.n;
+  if (r.k === "vc") return x.s;
+  return tenGoi(r, id);
 }
 function loiChao(id){
   var x = P[id], t = new Date(), gio = t.getHours(), d = t.getDate(), m = t.getMonth()+1;
