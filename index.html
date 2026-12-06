@@ -1525,23 +1525,15 @@ function buocMot(){
   for (var i=1;i<=31;i++) ng += '<option>'+i+'</option>';
   for (var j=1;j<=12;j++) th += '<option value="'+j+'">Tháng '+j+'</option>';
   $("#buoc").innerHTML = '<h1>Nhà mình</h1><div class="hoi">Mỗi người một vì sao, cả nhà một bầu trời</div>'
-    + '<div class="the-sao" id="the-sao"><div class="nhan-o">Ngày sinh của bạn</div>'
+    + '<button class="nut-vao" id="vs-bat"><span class="sao4">✦</span> Tìm vì sao của bạn</button>'
+    + '<button class="lien-ket2" id="vs-mo-ns">Vào nhanh bằng ngày sinh</button>'
+    + '<div class="the-sao" id="the-sao" style="display:none;margin-top:12px"><div class="nhan-o">Ngày sinh của bạn</div>'
     + '<div class="hang-ns"><select id="vs-ng" aria-label="Ngày sinh">'+ng+'</select><select id="vs-th" aria-label="Tháng sinh">'+th+'</select></div>'
-    + '<button class="nut-vao" id="vs-tim"><span class="sao4">✦</span> Tìm vì sao của bạn</button>'
-    + '<div class="lo-sai" id="vs-loi"></div>'
-    + '<div class="hoac">hoặc</div>'
-    + '<input class="o-ten" id="vs-ten" placeholder="🔍 Gõ tên của bạn, ví dụ: Phượng, Dũng…" autocomplete="off">'
-    + '<div class="kq-sao" id="vs-kq"></div></div>'
-    + '<button class="lien-ket2" id="vs-nha">Hoặc tìm theo từng nhà ›</button>';
+    + '<button class="nut-chot" id="vs-tim">Tìm</button>'
+    + '<div class="lo-sai" id="vs-loi"></div><div class="kq-sao" id="vs-kq"></div></div>';
+  $("#vs-bat").onclick = buocHai;
+  $("#vs-mo-ns").onclick = function(){ $("#the-sao").style.display = ""; this.style.display = "none"; $("#vs-ng").focus(); };
   $("#vs-tim").onclick = timTheoNgay;
-  $("#vs-nha").onclick = buocHai;
-  $("#vs-ten").oninput = function(){
-    var q = this.value.trim().toLowerCase(), kq = $("#vs-kq");
-    if (!q){ kq.innerHTML = ""; return; }
-    var ds = D.filter(function(x){ return !x.mat && !x.som && !x.tt && (x.n.toLowerCase().indexOf(q) >= 0 || x.s.toLowerCase().indexOf(q) >= 0); }).slice(0, 6);
-    kq.innerHTML = ds.length ? ds.map(nutSao).join("") : '<p>Chưa thấy tên này. Thử gõ tên ngắn hơn, hoặc tìm theo từng nhà.</p>';
-    ganSao(kq);
-  };
 }
 function nutSao(x){ x = typeof x === "string" ? P[x] : x; return '<button data-sao="'+x.id+'">'+av(x.id)+'<span>'+x.n+'<small>'+nhanNguoi(x.id)+'</small></span></button>'; }
 function ganSao(noi){ noi.querySelectorAll("[data-sao]").forEach(function(b){ b.onclick = function(){ hienSao(b.dataset.sao); }; }); }
@@ -1552,8 +1544,7 @@ function timTheoNgay(){
   loi.textContent = "";
   if (ds.length === 1){ hienSao(ds[0].id); return; }
   if (ds.length > 1){ kq.innerHTML = '<p>Có '+ds.length+' người sinh ngày '+d+'/'+m+'. Bạn là ai?</p>' + ds.map(nutSao).join(""); ganSao(kq); return; }
-  kq.innerHTML = '<p>Ngày '+d+'/'+m+' chưa có trong dữ liệu nhà mình. Gõ tên của bạn ở ô trên nhé, rồi gửi ngày sinh vào nhóm để lần sau vào nhanh hơn.</p>';
-  $("#vs-ten").focus();
+  kq.innerHTML = '<p>Ngày '+d+'/'+m+' chưa có trong dữ liệu nhà mình. Bấm "Tìm vì sao của bạn" để tìm theo tên hoặc theo nhà, rồi gửi ngày sinh vào nhóm để lần sau vào nhanh hơn.</p>';
 }
 function hienSao(id){
   var x = P[id];
@@ -1596,7 +1587,7 @@ function ganNut(){
   $("#buoc").scrollIntoView({behavior:"smooth", block:"end"});
 }
 function buocHai(){
-  var h = '<div class="bang"><button class="lui" id="ve-cong">← Nhập ngày sinh</button><h3>Bạn ở nhà nào?</h3><p>Chạm vào nhà lớn, rồi đi dần vào nhà của bạn. Hoặc gõ tên ngay bên dưới.</p>'
+  var h = '<div class="bang"><button class="lui" id="ve-cong">← Quay lại</button><h3>Bạn ở nhà nào?</h3><p>Chạm vào nhà lớn, rồi đi dần vào nhà của bạn. Hoặc gõ tên ngay bên dưới.</p>'
     + '<input class="tim-ten" id="tim-ten" placeholder="🔍 Gõ tên bạn, ví dụ: Phượng, Dũng…"><div id="kq-ten"></div><div id="cap-goc">';
   GOC_NHA.forEach(function(g){
     var ds = g[1].filter(function(i){ return P[i] && demSong(i) > 0; });
@@ -1868,15 +1859,15 @@ var ALBUM = [
       { f:"2026-01-18-tat-nien-5.jpg", ghi:"", nguoi:[] },
       { f:"2026-01-18-tat-nien-2.jpg", ghi:"", nguoi:[] },
       { f:"2026-01-18-tat-nien-3.jpg", ghi:"", nguoi:[] },
-      { f:"2026-01-18-tat-nien-6.jpg", ghi:"", nguoi:[] }
+      { f:"2026-01-18-tat-nien-6.jpg", ghi:"", nguoi:[] },
+      { f:"mung-tho-70-1.jpg", ghi:"Anh Bình trong buổi tất niên", nguoi:["binh"] }
     ] },
   { id:"mung-tho-70", ten:"Mừng thọ 70 ông bà Sách – Hiện", ngay:"9 tháng Giêng · 25/2/2026", sx:20260225, noi:"",
     mo:"Con cháu mừng thọ 70 tuổi ông Lê Hữu Sách và bà Vũ Thị Hiện.",
     anh:[
-      { f:"mung-tho-70-1.jpg", ghi:"Tiệc mừng thọ", nguoi:[] },
       { f:"mung-tho-70-nhay.jpg", v:"mung-tho-70-nhay.mp4", ghi:"Cả nhà cùng nhảy mừng ông bà", nguoi:[] }
     ] },
-  { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"2/2026", sx:20260211, noi:"",
+  { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"5/2026", sx:20260531, noi:"",
     mo:"Kỷ niệm chuyến đi Tây Bắc.",
     anh:[
       { f:"tay-bac-1.jpg", ghi:"Nâng cốc chúc nhau", nguoi:[] },
