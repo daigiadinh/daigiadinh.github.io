@@ -803,7 +803,7 @@ var D = [
  {id:"nlinh", n:"Đỗ Ngọc Linh", s:"Linh", g:"f", p:"trung", o:2},
  {id:"khoi", n:"Đỗ Minh Khôi", s:"Khôi", g:"m", p:"trung", o:3},
  {id:"tuananhV", n:"Vũ Tuấn Anh", s:"Tuấn Anh", g:"m", p:"hong", o:1},
- {id:"thao", n:"Thảo", s:"Thảo", g:"f", sp:"tuananhV", cuoi:"4/12/2026", ghi:"Quê Đắk Lắk. Cưới anh Tuấn Anh ngày 4/12/2026. Chưa rõ họ."},
+ {id:"thao", n:"Vy Thảo", s:"Vy Thảo", g:"f", sp:"tuananhV", cuoi:"4/12/2026", ghi:"Quê Đắk Lắk. Cưới anh Tuấn Anh ngày 4/12/2026. Chưa rõ họ."},
  {id:"qtrang", ns:"2/9", nam:2003, n:"Vũ Quỳnh Trang", s:"Trang", g:"f", p:"hong", o:2},
  {id:"tuanson", ns:"12/9", n:"Vũ Tuấn Sơn", s:"Tuấn Sơn", g:"m", p:"hong", o:3},
  {id:"manh", n:"Nguyễn Tuấn Mạnh", s:"Mạnh", g:"m", p:"nhung", o:1},
@@ -1832,22 +1832,18 @@ var CHAN_DUNG = {
 var ALBUM = [
   // { id, ten, ngay, sx (yyyymmdd để xếp thứ tự), noi, mo, bia, anh:[ { f:"ảnh.jpg", v:"video.mp4" (nếu là video, f là ảnh bìa), ghi, nguoi:[id] } ] }
   // Thứ tự hiển thị tự xếp theo sx, mới nhất lên đầu.
-  { id:"cuoi-tuan-anh", ten:"Đám cưới Tuấn Anh – Thảo", ngay:"4/12/2026", sx:20261204, noi:"",
-    mo:"Ngày vui của anh Tuấn Anh (con chị Hồng, anh Tiến) và chị Thảo, thành viên mới của nhà mình.",
+  { id:"cuoi-tuan-anh", ten:"Đám cưới Tuấn Anh – Vy Thảo", ngay:"3 – 4/12/2026", sx:20261204, noi:"",
+    mo:"Ngày vui của anh Tuấn Anh (con chị Hồng, anh Tiến) và chị Vy Thảo, thành viên mới của nhà mình. Có cả buổi tối 3/12 cả nhà quây quần trước ngày cưới.",
     bia:"2026-12-04-cuoi-tuananh-thao-1.jpg",
     anh:[
       { f:"2026-12-04-cuoi-tuananh-thao-1.jpg", ghi:"Cô dâu chú rể trong tà áo dài đỏ", nguoi:["tuananhV","thao"] },
       { f:"2026-12-04-cuoi-tuananh-thao-2.jpg", ghi:"Cô dâu chỉnh lại áo cho chú rể trước giờ lễ", nguoi:["tuananhV","thao"] },
       { f:"2026-12-04-tiec-cuoi-1.jpg", ghi:"Cô dâu vào lễ đường", nguoi:[] },
       { f:"2026-12-04-tiec-cuoi-2.jpg", ghi:"Hai bên gia đình trên sân khấu tiệc cưới", nguoi:[] },
-      { f:"2026-12-04-tiec-cuoi-3.jpg", ghi:"Các ông, các bác ngồi mâm cỗ cưới", nguoi:[] }
-    ] },
-  { id:"ngay-3-12", ten:"Tối 3/12 · cả nhà quây quần", ngay:"3/12/2026", sx:20261203, noi:"",
-    mo:"Liên hoan, văn nghệ và ảnh chụp chung.",
-    anh:[
-      { f:"2026-12-03-lien-hoan-2.jpg", ghi:"Chị em cười vui bên mâm tiệc", nguoi:[] },
-      { f:"2026-12-03-lien-hoan-1.jpg", ghi:"Văn nghệ trên sân khấu", nguoi:[] },
-      { f:"2026-12-03-anh-doi.jpg", ghi:"Chụp chung ngày 3/12", nguoi:[] }
+      { f:"2026-12-04-tiec-cuoi-3.jpg", ghi:"Các ông, các bác ngồi mâm cỗ cưới", nguoi:[] },
+      { f:"2026-12-03-lien-hoan-2.jpg", ghi:"Tối 3/12 · chị em cười vui bên mâm tiệc", nguoi:[] },
+      { f:"2026-12-03-lien-hoan-1.jpg", ghi:"Tối 3/12 · văn nghệ trên sân khấu", nguoi:[] },
+      { f:"2026-12-03-anh-doi.jpg", ghi:"Tối 3/12 · chụp chung", nguoi:[] }
     ] },
   { id:"lien-hoan-2-9", ten:"Liên hoan mừng Quốc khánh 2/9", ngay:"1/9/2026", sx:20260901, noi:"",
     mo:"Cả nhà liên hoan dịp 2/9, ăn ngày 1/9: làm lươn, nướng ngô, hát karaoke, đốt pháo hoa.",
@@ -1886,8 +1882,12 @@ var ALBUM = [
     ] },
   { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"5/2026", sx:20260531, noi:"",
     mo:"Kỷ niệm chuyến đi Tây Bắc.",
+    bia:"tay-bac-4.jpg",
     anh:[
-      { f:"tay-bac-1.jpg", ghi:"Nâng cốc chúc nhau", nguoi:[] },
+      { f:"tay-bac-4.jpg", ghi:"Nâng cốc chúc nhau", nguoi:[] },
+      { f:"tay-bac-nang-coc.jpg", v:"tay-bac-nang-coc.mp4", ghi:"Vui chén chú chén anh", nguoi:[] },
+      { f:"tay-bac-5.jpg", ghi:"Cười nghiêng ngả", nguoi:[] },
+      { f:"tay-bac-3.jpg", ghi:"", nguoi:[] },
       { f:"tay-bac-2.jpg", ghi:"", nguoi:[] }
     ] },
   { id:"da-ngoai-2025", ten:"Dã ngoại", ngay:"9/6/2025", sx:20250609, noi:"White House Homestay",
