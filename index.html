@@ -497,6 +497,11 @@ details.goi-y{margin-top:22px;font-size:14px}
 details.goi-y>summary{cursor:pointer;color:var(--dat);font-weight:700}
 details.goi-y .cau-hoi{margin-top:8px}
 
+/* video */
+.luoi-anh button.vd{position:relative}
+.luoi-anh button.vd::after{content:"▶";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(20,13,10,.6);color:#fff;font-size:14px;display:grid;place-items:center;padding-left:3px;box-sizing:border-box}
+#den video{max-width:100%;max-height:100%;display:none;background:#000}
+
 /* ===== ẢNH ===== */
 .av.co-anh{background-size:cover;background-position:center 25%;color:transparent}
 .ds-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -642,7 +647,7 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 <footer>Nhà mình · Chung một gốc · cập nhật 06/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
-<div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
+<div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
 <div id="hoso"><div class="hop" id="hoso-hop"></div></div>
 
 <script>
@@ -1104,7 +1109,28 @@ function veGoi(){
 
 /* --- Chuyến đi --- */
 var CHUYEN_DI = [
-  { id:"ss2026", ten:"Biển Sầm Sơn", ngay:"14 – 16/6/2026", noi:"Vila Thắng Thảo, Sầm Sơn, Thanh Hóa", dai:"3 ngày 2 đêm", ds:SAM_SON, anh:[] }
+  { id:"ss2026", ten:"Biển Sầm Sơn", ngay:"14 – 16/6/2026", sx:20260614, noi:"Vila Thắng Thảo, Sầm Sơn, Thanh Hóa", dai:"3 ngày 2 đêm", ds:SAM_SON,
+    bia:"2026-06-sam-son-08.jpg",
+    anh:[
+      { f:"2026-06-sam-son-08.jpg", ghi:"Cả nhà trên biển Sầm Sơn" },
+      { f:"2026-06-sam-son-bien.jpg", v:"2026-06-sam-son-bien.mp4", ghi:"Tắm biển" },
+      { f:"2026-06-sam-son-10.jpg", ghi:"Cả nhà xuống biển" },
+      { f:"2026-06-sam-son-11.jpg", ghi:"" },
+      { f:"2026-06-sam-son-06.jpg", ghi:"Hoàng hôn trên biển" },
+      { f:"2026-06-sam-son-07.jpg", ghi:"" },
+      { f:"2026-06-sam-son-09.jpg", ghi:"" },
+      { f:"2026-06-sam-son-01.jpg", ghi:"Các cháu sẵn sàng lên đường" },
+      { f:"2026-06-sam-son-02.jpg", ghi:"Mâm cơm chung ở vila" },
+      { f:"2026-06-sam-son-03.jpg", ghi:"" },
+      { f:"2026-06-sam-son-05.jpg", ghi:"Mua hải sản" },
+      { f:"2026-06-sam-son-15.jpg", ghi:"Sinh nhật trong chuyến đi" },
+      { f:"2026-06-sam-son-nhay.jpg", v:"2026-06-sam-son-nhay.mp4", ghi:"Nhảy tập thể" },
+      { f:"2026-06-sam-son-dem.jpg", v:"2026-06-sam-son-dem.mp4", ghi:"Đêm Sầm Sơn" },
+      { f:"2026-06-sam-son-13.jpg", ghi:"Dạo chơi buổi tối" },
+      { f:"2026-06-sam-son-12.jpg", ghi:"" },
+      { f:"2026-06-sam-son-14.jpg", ghi:"" },
+      { f:"2026-06-sam-son-04.jpg", ghi:"Chiều trên biển" }
+    ] }
 ];
 function veSS(ds){
   var h = "", stt = 0;
@@ -1724,9 +1750,9 @@ var CHAN_DUNG = {
   // "hung": "cd/hung.jpg",
 };
 var ALBUM = [
-  // { id, ten, ngay, noi, mo, bia (tùy chọn), anh:[ { f, ghi, nguoi:[id trong D] } ] }
-  // Album mới nhất để đầu tiên (hiện ở mục "Album mới" trang chủ).
-  { id:"cuoi-tuan-anh", ten:"Đám cưới Tuấn Anh – Thảo", ngay:"4/12/2026", noi:"",
+  // { id, ten, ngay, sx (yyyymmdd để xếp thứ tự), noi, mo, bia, anh:[ { f:"ảnh.jpg", v:"video.mp4" (nếu là video, f là ảnh bìa), ghi, nguoi:[id] } ] }
+  // Thứ tự hiển thị tự xếp theo sx, mới nhất lên đầu.
+  { id:"cuoi-tuan-anh", ten:"Đám cưới Tuấn Anh – Thảo", ngay:"4/12/2026", sx:20261204, noi:"",
     mo:"Ngày vui của anh Tuấn Anh (con chị Hồng, anh Tiến) và chị Thảo, thành viên mới của nhà mình.",
     bia:"2026-12-04-cuoi-tuananh-thao-1.jpg",
     anh:[
@@ -1736,16 +1762,66 @@ var ALBUM = [
       { f:"2026-12-04-tiec-cuoi-2.jpg", ghi:"Hai bên gia đình trên sân khấu tiệc cưới", nguoi:[] },
       { f:"2026-12-04-tiec-cuoi-3.jpg", ghi:"Các ông, các bác ngồi mâm cỗ cưới", nguoi:[] }
     ] },
-  { id:"ngay-3-12", ten:"Tối 3/12 · cả nhà quây quần", ngay:"3/12/2026", noi:"",
+  { id:"ngay-3-12", ten:"Tối 3/12 · cả nhà quây quần", ngay:"3/12/2026", sx:20261203, noi:"",
     mo:"Liên hoan, văn nghệ và ảnh chụp chung.",
     anh:[
       { f:"2026-12-03-lien-hoan-2.jpg", ghi:"Chị em cười vui bên mâm tiệc", nguoi:[] },
       { f:"2026-12-03-lien-hoan-1.jpg", ghi:"Văn nghệ trên sân khấu", nguoi:[] },
       { f:"2026-12-03-anh-doi.jpg", ghi:"Chụp chung ngày 3/12", nguoi:[] }
+    ] },
+  { id:"lien-hoan-2-9", ten:"Liên hoan mừng Quốc khánh 2/9", ngay:"1/9/2026", sx:20260901, noi:"",
+    mo:"Cả nhà liên hoan dịp 2/9, ăn ngày 1/9: làm lươn, nướng ngô, hát karaoke, đốt pháo hoa.",
+    bia:"2026-09-01-lien-hoan-3.jpg",
+    anh:[
+      { f:"2026-09-01-lien-hoan-3.jpg", ghi:"Tối liên hoan ngoài sân", nguoi:[] },
+      { f:"2026-09-01-lien-hoan-karaoke.jpg", v:"2026-09-01-lien-hoan-karaoke.mp4", ghi:"Các cháu hát karaoke", nguoi:[] },
+      { f:"2026-09-01-lien-hoan-phao-hoa.jpg", v:"2026-09-01-lien-hoan-phao-hoa.mp4", ghi:"Pháo hoa đêm liên hoan", nguoi:[] },
+      { f:"2026-09-01-lien-hoan-1.jpg", ghi:"Chuẩn bị đồ cho bữa liên hoan", nguoi:[] },
+      { f:"2026-09-01-lien-hoan-4.jpg", ghi:"Nồi lươn", nguoi:[] },
+      { f:"2026-09-01-lien-hoan-2.jpg", ghi:"Rau và ngô", nguoi:[] }
+    ] },
+  { id:"sinh-nhat-thuy", ten:"Sinh nhật chị Thủy", ngay:"3/2026", sx:20260326, noi:"",
+    mo:"Sinh nhật tuổi 45 của chị Thủy (con bà Bách).",
+    anh:[
+      { f:"2026-03-sinh-nhat-thuy-3.jpg", ghi:"Chị Thủy bên bánh sinh nhật", nguoi:["thuy"] },
+      { f:"2026-03-sinh-nhat-thuy-1.jpg", ghi:"Thổi nến cùng các cháu", nguoi:["thuy"] },
+      { f:"2026-03-sinh-nhat-thuy-2.jpg", ghi:"Bánh 45 tuổi", nguoi:["thuy"] }
+    ] },
+  { id:"tat-nien-2026", ten:"Tất niên gia đình", ngay:"18/1/2026", sx:20260118, noi:"",
+    mo:"Liên hoan cuối năm của nhà mình.",
+    bia:"2026-01-18-tat-nien-4.jpg",
+    anh:[
+      { f:"2026-01-18-tat-nien-1.jpg", ghi:"Tất niên gia đình", nguoi:[] },
+      { f:"2026-01-18-tat-nien-4.jpg", ghi:"Chị em chụp chung", nguoi:[] },
+      { f:"2026-01-18-tat-nien-5.jpg", ghi:"", nguoi:[] },
+      { f:"2026-01-18-tat-nien-2.jpg", ghi:"", nguoi:[] },
+      { f:"2026-01-18-tat-nien-3.jpg", ghi:"", nguoi:[] },
+      { f:"2026-01-18-tat-nien-6.jpg", ghi:"", nguoi:[] }
+    ] },
+  { id:"mung-tho-70", ten:"Mừng thọ 70 ông bà Sách – Hiện", ngay:"", sx:20260100, noi:"",
+    mo:"Con cháu mừng thọ 70 tuổi ông Lê Hữu Sách và bà Vũ Thị Hiện.",
+    anh:[
+      { f:"mung-tho-70-1.jpg", ghi:"Tiệc mừng thọ", nguoi:[] },
+      { f:"mung-tho-70-nhay.jpg", v:"mung-tho-70-nhay.mp4", ghi:"Cả nhà cùng nhảy mừng ông bà", nguoi:[] }
+    ] },
+  { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"", sx:20250700, noi:"",
+    mo:"Kỷ niệm chuyến đi Tây Bắc.",
+    anh:[
+      { f:"tay-bac-1.jpg", ghi:"Nâng cốc chúc nhau", nguoi:[] },
+      { f:"tay-bac-2.jpg", ghi:"", nguoi:[] }
+    ] },
+  { id:"da-ngoai-2025", ten:"Dã ngoại", ngay:"9/6/2025", sx:20250609, noi:"White House Homestay",
+    mo:"Chuyến dã ngoại nghỉ ở homestay.",
+    bia:"2025-06-09-da-ngoai-3.jpg",
+    anh:[
+      { f:"2025-06-09-da-ngoai-3.jpg", ghi:"Bữa tối ngoài trời", nguoi:[] },
+      { f:"2025-06-09-da-ngoai-1.jpg", ghi:"Lối vào homestay", nguoi:[] },
+      { f:"2025-06-09-da-ngoai-2.jpg", ghi:"White House Homestay", nguoi:[] }
     ] }
 ];
 
 var ALB_MO = null, DEN = {ds:[], i:0};
+function demAnh(a){ var v = a.anh.filter(function(h){ return h.v; }).length, p = a.anh.length - v; return [p ? p+" ảnh" : "", v ? v+" video" : ""].filter(Boolean).join(" · "); }
 function nguonAnh(f, lon){ return THU_MUC_ANH + (lon ? "lon/" : "nho/") + f; }
 function veAnh(){
   var noi = $("#anh-noi"); if (!noi) return;
@@ -1759,7 +1835,7 @@ function veAnh(){
       var so = 0; cd.ds.forEach(function(n){ so += n[1].length; });
       noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="sk-dau" style="margin-top:6px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div><h2>🌊 '+cd.ten+'</h2><div class="chips"><span>📅 '+cd.ngay+'</span><span>📍 '+cd.noi+'</span><span>⏱ '+cd.dai+'</span></div></div>'
         + '<div class="sk-so" style="grid-template-columns:repeat(2,1fr)"><div><b>'+cd.ds.length+'</b><span>Gia đình</span></div><div><b>'+so+'</b><span>Người đi</span></div></div>'
-        + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'" style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
+        + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
         + '<div class="luoi sk">'+veSS(cd.ds)+'</div>';
       $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
       var la = noi.querySelector(".luoi-anh"); if (la) la.onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(cd, +b.dataset.i); };
@@ -1767,20 +1843,24 @@ function veAnh(){
     }
     var a = ALBUM.filter(function(x){ return x.id===ALB_MO; })[0];
     if (a){
-      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'" style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="Ảnh '+(i+1)+'"></button>'; }).join("")+'</div>';
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
       $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
       noi.querySelector(".luoi-anh").onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(a, +b.dataset.i); };
       return;
     }
     ALB_MO = null;
   }
-  noi.innerHTML = '<div class="ds-album">'+ALBUM.map(function(a){
-    var bia = a.bia || (a.anh[0] && a.anh[0].f);
-    return '<button class="album" data-a="'+a.id+'"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</small></div></button>';
-  }).join("")+CHUYEN_DI.map(function(c){
-    var so = 0; c.ds.forEach(function(n){ so += n[1].length; });
-    var bia = c.anh[0] ? ' style="background-image:url(\''+nguonAnh(c.anh[0].f)+'\')"' : '';
-    return '<button class="album chuyen" data-a="'+c.id+'"><div class="bia"'+bia+'>'+(bia?'':'🌊')+'</div><div class="chu"><b>'+c.ten+'</b><small>'+c.ngay.replace(/\s/g,"")+' · '+so+' người</small></div></button>';
+  var tat = ALBUM.map(function(a){ return {k:"a", o:a}; }).concat(CHUYEN_DI.map(function(c){ return {k:"c", o:c}; }));
+  tat.sort(function(x,y){ return (y.o.sx||0) - (x.o.sx||0); });
+  noi.innerHTML = '<div class="ds-album">'+tat.map(function(t){
+    var a = t.o;
+    if (t.k === "a"){
+      var bia = a.bia || (a.anh[0] && a.anh[0].f);
+      return '<button class="album" data-a="'+a.id+'"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+'</small></div></button>';
+    }
+    var so = 0; a.ds.forEach(function(n){ so += n[1].length; });
+    var bc = a.bia || (a.anh[0] && a.anh[0].f);
+    return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
   }).join("")+'</div>';
   noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
@@ -1793,10 +1873,12 @@ function veAnhMoi(){
   $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("kn"); };
 }
 function moDen(a, i){ DEN = {a:a, i:i}; veDen(); $("#den").classList.add("on"); document.body.style.overflow="hidden"; }
-function dongDen(){ $("#den").classList.remove("on"); document.body.style.overflow=""; }
+function dongDen(){ try{ $("#den-video").pause(); }catch(e){} $("#den").classList.remove("on"); document.body.style.overflow=""; }
 function veDen(){
-  var a = DEN.a, h = a.anh[DEN.i];
-  $("#den-anh").src = nguonAnh(h.f, true);
+  var a = DEN.a, h = a.anh[DEN.i], vi = $("#den-video"), im = $("#den-anh");
+  vi.pause();
+  if (h.v){ im.style.display = "none"; vi.style.display = "block"; vi.poster = nguonAnh(h.f, true); vi.src = THU_MUC_ANH + "video/" + h.v; }
+  else { vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; im.src = nguonAnh(h.f, true); }
   var c = '<div class="dem">'+a.ten+' · '+(DEN.i+1)+'/'+a.anh.length+'</div>';
   if (h.ghi) c += '<div class="ghi-anh">'+h.ghi+'</div>';
   var ng = (h.nguoi||[]).filter(function(id){ return P[id]; });
