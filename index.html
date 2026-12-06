@@ -1529,11 +1529,19 @@ function buocMot(){
     + '<button class="lien-ket2" id="vs-mo-ns">Vào nhanh bằng ngày sinh</button>'
     + '<div class="the-sao" id="the-sao" style="display:none;margin-top:12px"><div class="nhan-o">Ngày sinh của bạn</div>'
     + '<div class="hang-ns"><select id="vs-ng" aria-label="Ngày sinh">'+ng+'</select><select id="vs-th" aria-label="Tháng sinh">'+th+'</select></div>'
-    + '<button class="nut-chot" id="vs-tim">Tìm</button>'
-    + '<div class="lo-sai" id="vs-loi"></div><div class="kq-sao" id="vs-kq"></div></div>';
+    + '<button class="nut-vao" id="vs-tim"><span class="sao4">✦</span> Vào nhà</button>'
+    + '<div class="lo-sai" id="vs-loi"></div><div class="kq-sao" id="vs-kq"></div>'
+    + '<button class="lien-ket2" id="vs-ve-nha">Không nhớ ngày sinh? Tìm theo nhà</button></div>';
   $("#vs-bat").onclick = buocHai;
-  $("#vs-mo-ns").onclick = function(){ $("#the-sao").style.display = ""; this.style.display = "none"; $("#the-sao").scrollIntoView({behavior:"smooth", block:"end"}); };
+  $("#vs-mo-ns").onclick = function(){
+    $("#vs-bat").style.display = "none"; this.style.display = "none";   // chỉ còn một nút chính, tránh bấm nhầm
+    $("#the-sao").style.display = ""; $("#the-sao").scrollIntoView({behavior:"smooth", block:"end"});
+  };
   $("#vs-tim").onclick = timTheoNgay;
+  $("#vs-ve-nha").onclick = buocHai;
+  // chọn đủ ngày và tháng là tự tìm luôn
+  var tuTim = function(){ if ($("#vs-ng").value && $("#vs-th").value) timTheoNgay(); };
+  $("#vs-ng").onchange = tuTim; $("#vs-th").onchange = tuTim;
 }
 function nutSao(x){ x = typeof x === "string" ? P[x] : x; return '<button data-sao="'+x.id+'">'+av(x.id)+'<span>'+x.n+'<small>'+nhanNguoi(x.id)+'</small></span></button>'; }
 function ganSao(noi){ noi.querySelectorAll("[data-sao]").forEach(function(b){ b.onclick = function(){ hienSao(b.dataset.sao); }; }); }
