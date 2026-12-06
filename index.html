@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Nhà mình · Chung một gốc</title>
+<meta name="description" content="Trang riêng của đại gia đình: gia phả, gọi nhau là gì, ảnh kỷ niệm. Mỗi người một vì sao, cả nhà một bầu trời.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daigiadinh.github.io/">
+<meta property="og:title" content="Nhà mình · Chung một gốc">
+<meta property="og:description" content="Mỗi người một vì sao, cả nhà một bầu trời. Vào tìm vì sao của bạn, xem mình gọi mọi người là gì và ảnh kỷ niệm của cả nhà.">
+<meta property="og:image" content="https://daigiadinh.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140d0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhà mình">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1211,6 +1228,7 @@ function moHoSo(id){
   if (LOI_KE[id] && LOI_KE[id].length) h += '<h4>Lời kể</h4>' + LOI_KE[id].map(keMot).join("");
   if (BAN && BAN !== id) h += '<button class="xem-goi" data-goi="'+id+'">Xem đường nối và giải thích</button>';
   $("#hoso-hop").innerHTML = h;
+  if (!$("#hoso").classList.contains("on")) history.pushState({lop:"hoso"}, "", location.hash || "#chu");
   $("#hoso").classList.add("on");
 }
 
@@ -1547,6 +1565,8 @@ function nutSao(x){ x = typeof x === "string" ? P[x] : x; return '<button data-s
 function ganSao(noi){ noi.querySelectorAll("[data-sao]").forEach(function(b){ b.onclick = function(){ hienSao(b.dataset.sao); }; }); }
 /* Những người không vào bằng ngày sinh (vào theo nhà) — tránh trùng ngày */
 var KHONG_VAO_NS = ["hung"];
+/* Không hiện nhắc sinh nhật của những người này ở mục "Sắp tới" */
+var KHONG_NHAC_SN = ["hung"];
 function timTheoNgay(){
   var d = +$("#vs-ng").value, m = +$("#vs-th").value, loi = $("#vs-loi"), kq = $("#vs-kq");
   if (!d || !m){ loi.textContent = "Chọn ngày và tháng sinh của bạn."; var t = $("#the-sao"); t.classList.remove("rung"); void t.offsetWidth; t.classList.add("rung"); return; }
@@ -1744,14 +1764,14 @@ function conBao(d){ var n = Math.round((d - homNay())/86400000); return n === 0 
 function veSapToi(){
   var t = homNay(), am = AM.duongSangAm(t.getDate(), t.getMonth()+1, t.getFullYear()), ds = [];
   D.forEach(function(x){
-    if (!x.mat){
+    if (!x.mat && KHONG_NHAC_SN.indexOf(x.id) < 0){
       var d = x.ns ? lanToiDuong(x.ns) : (x.nsAm ? lanToiAm(x.nsAm) : null);
       if (d && (d - t) <= 45*86400000) ds.push({d:d, loai:"sn", id:x.id});
     }
     if (x.gio){ var g = lanToiAm(x.gio); if (g && (g - t) <= 60*86400000) ds.push({d:g, loai:"gio", id:x.id}); }
   });
   if (!ds.some(function(e){ return e.loai === "sn"; })){
-    var gsn = null; D.forEach(function(x){ if (x.mat) return; var d0 = x.ns ? lanToiDuong(x.ns) : (x.nsAm ? lanToiAm(x.nsAm) : null); if (d0 && (!gsn || d0 < gsn.d)) gsn = {d:d0, loai:"sn", id:x.id}; });
+    var gsn = null; D.forEach(function(x){ if (x.mat || KHONG_NHAC_SN.indexOf(x.id) >= 0) return; var d0 = x.ns ? lanToiDuong(x.ns) : (x.nsAm ? lanToiAm(x.nsAm) : null); if (d0 && (!gsn || d0 < gsn.d)) gsn = {d:d0, loai:"sn", id:x.id}; });
     if (gsn) ds.push(gsn);
   }
   D.forEach(function(x){ if (!x.cuoi) return; var p = x.cuoi.split("/"), dc = new Date(+p[2], +p[1]-1, +p[0]), n = (t - dc)/86400000; if (n >= 0 && n <= 30) ds.push({d:dc, loai:"cuoi", id:x.id}); });
@@ -1823,7 +1843,9 @@ function loiChao(id){
 }
 
 /* --- Điều hướng --- */
-function sang(t){
+var TAB = ["chu","gp","goi","kn"];
+function sang(t, khongGhi){
+  if (!khongGhi && location.hash.slice(1).split("/")[0] !== t) history.pushState({}, "", "#" + t);
   document.querySelectorAll("nav.tab button").forEach(function(b){ b.classList.toggle("on", b.dataset.t===t); });
   document.querySelectorAll("section.trang").forEach(function(s){ s.classList.toggle("on", s.id===t); });
   window.scrollTo({top: document.querySelector("nav.tab").offsetTop, behavior:"smooth"});
@@ -1925,14 +1947,14 @@ function veAnh(){
         + '<div class="sk-so" style="grid-template-columns:repeat(2,1fr)"><div><b>'+cd.ds.length+'</b><span>Gia đình</span></div><div><b>'+so+'</b><span>Người đi</span></div></div>'
         + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
         + '<div class="luoi sk">'+veSS(cd.ds)+'</div>';
-      $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
+      $("#ve-album").onclick = veDsAlbum;
       var la = noi.querySelector(".luoi-anh"); if (la) la.onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(cd, +b.dataset.i); };
       return;
     }
     var a = ALBUM.filter(function(x){ return x.id===ALB_MO; })[0];
     if (a){
       noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
-      $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
+      $("#ve-album").onclick = veDsAlbum;
       noi.querySelector(".luoi-anh").onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(a, +b.dataset.i); };
       return;
     }
@@ -1950,7 +1972,7 @@ function veAnh(){
     var bc = a.bia || (a.anh[0] && a.anh[0].f);
     return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
   }).join("")+'</div>';
-  noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
+  noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
 function veAnhMoi(){
   var o = $("#anh-moi"); if (!o) return;
@@ -1958,9 +1980,11 @@ function veAnhMoi(){
   var a = ALBUM[0], bia = a.bia || a.anh[0].f;
   o.style.display="";
   o.innerHTML = '<button class="moi-to" id="anh-moi-mo" style="background-image:url(\''+nguonAnh(bia,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Mới trong nhà</span><b>'+a.ten+'</b><small>'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+' · bấm để xem</small></span></button>';
-  $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("kn"); };
+  $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("kn", true); history.pushState({}, "", "#kn/"+a.id); };
 }
-function moDen(a, i){ DEN = {a:a, i:i}; veDen(); $("#den").classList.add("on"); document.body.style.overflow="hidden"; }
+function veDsAlbum(){ if (/^#kn\//.test(location.hash)) history.back(); else { ALB_MO=null; veAnh(); } }
+function moDen(a, i){ DEN = {a:a, i:i}; veDen(); $("#den").classList.add("on"); document.body.style.overflow="hidden"; history.pushState({lop:"den"}, "", location.hash || "#chu"); }
+function dongLop(){ if (history.state && history.state.lop) history.back(); else { dongDen(); $("#hoso").classList.remove("on"); } }
 function dongDen(){ try{ $("#den-video").pause(); }catch(e){} $("#den").classList.remove("on"); document.body.style.overflow=""; }
 function veDen(){
   var a = DEN.a, h = a.anh[DEN.i], vi = $("#den-video"), im = $("#den-anh");
@@ -1981,15 +2005,22 @@ function veDen(){
   $("#den-sau").style.visibility = DEN.i<a.anh.length-1 ? "" : "hidden";
 }
 function lapDen(){
-  $("#den-dong").onclick = dongDen;
+  $("#den-dong").onclick = dongLop;
   $("#den-truoc").onclick = function(){ if (DEN.i>0){ DEN.i--; veDen(); } };
   $("#den-sau").onclick = function(){ if (DEN.i<DEN.a.anh.length-1){ DEN.i++; veDen(); } };
-  $("#den-chu").onclick = function(e){ var b=e.target.closest("button[data-id]"); if (b){ dongDen(); moHoSo(b.dataset.id); } };
-  document.addEventListener("keydown", function(e){ if (!$("#den").classList.contains("on")) return; if (e.key==="Escape") dongDen(); if (e.key==="ArrowLeft") $("#den-truoc").click(); if (e.key==="ArrowRight") $("#den-sau").click(); });
+  $("#den-chu").onclick = function(e){ var b=e.target.closest("button[data-id]"); if (b){ dongDen(); history.replaceState({}, "", location.hash); moHoSo(b.dataset.id); } };
+  document.addEventListener("keydown", function(e){ if (!$("#den").classList.contains("on")) return; if (e.key==="Escape") dongLop(); if (e.key==="ArrowLeft") $("#den-truoc").click(); if (e.key==="ArrowRight") $("#den-sau").click(); });
   var x0=null; $("#den .khung").addEventListener("touchstart", function(e){ x0=e.touches[0].clientX; }, {passive:true});
   $("#den .khung").addEventListener("touchend", function(e){ if (x0===null) return; var d=e.changedTouches[0].clientX-x0; x0=null; if (d>50) $("#den-truoc").click(); else if (d<-50) $("#den-sau").click(); });
 }
 
+window.addEventListener("popstate", function(){
+  if ($("#den").classList.contains("on")){ dongDen(); return; }
+  if ($("#hoso").classList.contains("on")){ $("#hoso").classList.remove("on"); return; }
+  var h = location.hash.slice(1).split("/"), t = TAB.indexOf(h[0]) >= 0 ? h[0] : "chu";
+  if (t === "kn"){ var na = h[1] || null; if (na !== ALB_MO){ ALB_MO = na; veAnh(); } }
+  sang(t, true);
+});
 function veHet(){ veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); }
 
 function khoiDong(){
@@ -2012,7 +2043,7 @@ function khoiDong(){
   document.body.addEventListener("click", function(e){
     var g = e.target.closest("[data-goi]");
     if (g){ $("#g-a").value = BAN; $("#g-b").value = g.dataset.goi; $("#hoso").classList.remove("on"); veGoi(); sang("goi"); return; }
-    if (e.target.id === "hs-dong" || e.target.id === "hoso"){ $("#hoso").classList.remove("on"); return; }
+    if (e.target.id === "hs-dong" || e.target.id === "hoso"){ dongLop(); return; }
     var n = e.target.closest("[data-id]");
     if (n && !e.target.closest("summary .mo")){ e.preventDefault(); moHoSo(n.dataset.id); }
   });
