@@ -497,6 +497,36 @@ details.goi-y{margin-top:22px;font-size:14px}
 details.goi-y>summary{cursor:pointer;color:var(--dat);font-weight:700}
 details.goi-y .cau-hoi{margin-top:8px}
 
+/* ===== CỔNG: TÌM VÌ SAO ===== */
+.nut-vao{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;animation:toa 2.8s ease-in-out infinite}
+.nut-vao::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:quet 3.2s ease-in-out infinite}
+.nut-vao .sao4{display:inline-block;animation:xoay 6s linear infinite}
+@keyframes toa{0%,100%{box-shadow:0 0 0 0 rgba(233,201,119,.5),0 10px 30px -8px rgba(233,201,119,.55)}50%{box-shadow:0 0 0 14px rgba(233,201,119,0),0 12px 36px -6px rgba(233,201,119,.85)}}
+@keyframes quet{0%,55%{left:-60%}100%{left:130%}}
+@keyframes xoay{to{transform:rotate(360deg)}}
+.the-sao{background:rgba(255,248,239,.06);border:1px solid rgba(233,201,119,.28);border-radius:22px;padding:16px 14px 14px;margin-top:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.the-sao .nhan-o{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#e9c977;opacity:.9;margin-bottom:8px}
+.the-sao .hang-ns{display:flex;gap:8px;margin-bottom:12px}
+.the-sao select{flex:1;font-size:17px;font-weight:600;padding:12px 10px;border-radius:14px;border:1px solid rgba(233,201,119,.35);background:#1e1410;color:#fbf0d2;text-align:center}
+.the-sao .nut-vao{width:100%;justify-content:center}
+.hoac{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:12px;opacity:.6}
+.hoac::before,.hoac::after{content:"";flex:1;height:1px;background:rgba(233,201,119,.3)}
+.the-sao .o-ten{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(233,201,119,.35);background:#1e1410;color:#fbf0d2;font-size:15px}
+.the-sao .o-ten::placeholder{color:#a8977a}
+.kq-sao{margin-top:8px;text-align:left}
+.kq-sao button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:rgba(255,248,239,.07);color:#fbf0d2;border-radius:12px;padding:9px 10px;margin-top:6px;text-align:left;font:inherit}
+.kq-sao button small{display:block;color:#bfae92;font-size:12px}
+.kq-sao p{font-size:13px;opacity:.8;margin-top:6px}
+.lien-ket2{display:block;margin:12px auto 0;border:0;background:none;color:#e9c977;font-size:13px;text-decoration:underline;opacity:.85}
+.lo-sai{color:#f0a58a;font-size:13px;min-height:18px;margin-top:8px}
+.rung{animation:rung .4s}
+@keyframes rung{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gap-sao{text-align:center;animation:len .4s ease}
+.gap-sao .nho2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e9c977;opacity:.85}
+.gap-sao h2{font-size:30px;margin:4px 0 2px;color:#fbf0d2}
+.gap-sao .mo2{opacity:.75;font-size:14px;margin-bottom:14px}
+.gap-sao .khong{display:block;margin:12px auto 0;border:0;background:none;color:#cdbb9a;font-size:13px;text-decoration:underline}
+
 /* video */
 .luoi-anh button.vd{position:relative}
 .luoi-anh button.vd::after{content:"▶";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(20,13,10,.6);color:#fff;font-size:14px;display:grid;place-items:center;padding-left:3px;box-sizing:border-box}
@@ -1491,8 +1521,49 @@ function dsNhaChon(){
     .sort(function(a,b){ return doi(a.id) - doi(b.id) || (ben(a.id) > ben(b.id) ? 1 : -1); });
 }
 function buocMot(){
-  $("#buoc").innerHTML = '<h1>Nhà mình</h1><div class="hoi">Mỗi người một vì sao, cả nhà một bầu trời</div><button class="nut-vao" id="bat-dau">Tìm vì sao của bạn</button>';
-  $("#bat-dau").onclick = buocHai;
+  var ng = '<option value="">Ngày</option>', th = '<option value="">Tháng</option>';
+  for (var i=1;i<=31;i++) ng += '<option>'+i+'</option>';
+  for (var j=1;j<=12;j++) th += '<option value="'+j+'">Tháng '+j+'</option>';
+  $("#buoc").innerHTML = '<h1>Nhà mình</h1><div class="hoi">Mỗi người một vì sao, cả nhà một bầu trời</div>'
+    + '<div class="the-sao" id="the-sao"><div class="nhan-o">Ngày sinh của bạn</div>'
+    + '<div class="hang-ns"><select id="vs-ng" aria-label="Ngày sinh">'+ng+'</select><select id="vs-th" aria-label="Tháng sinh">'+th+'</select></div>'
+    + '<button class="nut-vao" id="vs-tim"><span class="sao4">✦</span> Tìm vì sao của bạn</button>'
+    + '<div class="lo-sai" id="vs-loi"></div>'
+    + '<div class="hoac">hoặc</div>'
+    + '<input class="o-ten" id="vs-ten" placeholder="🔍 Gõ tên của bạn, ví dụ: Phượng, Dũng…" autocomplete="off">'
+    + '<div class="kq-sao" id="vs-kq"></div></div>'
+    + '<button class="lien-ket2" id="vs-nha">Hoặc tìm theo từng nhà ›</button>';
+  $("#vs-tim").onclick = timTheoNgay;
+  $("#vs-nha").onclick = buocHai;
+  $("#vs-ten").oninput = function(){
+    var q = this.value.trim().toLowerCase(), kq = $("#vs-kq");
+    if (!q){ kq.innerHTML = ""; return; }
+    var ds = D.filter(function(x){ return !x.mat && !x.som && !x.tt && (x.n.toLowerCase().indexOf(q) >= 0 || x.s.toLowerCase().indexOf(q) >= 0); }).slice(0, 6);
+    kq.innerHTML = ds.length ? ds.map(nutSao).join("") : '<p>Chưa thấy tên này. Thử gõ tên ngắn hơn, hoặc tìm theo từng nhà.</p>';
+    ganSao(kq);
+  };
+}
+function nutSao(x){ x = typeof x === "string" ? P[x] : x; return '<button data-sao="'+x.id+'">'+av(x.id)+'<span>'+x.n+'<small>'+nhanNguoi(x.id)+'</small></span></button>'; }
+function ganSao(noi){ noi.querySelectorAll("[data-sao]").forEach(function(b){ b.onclick = function(){ hienSao(b.dataset.sao); }; }); }
+function timTheoNgay(){
+  var d = +$("#vs-ng").value, m = +$("#vs-th").value, loi = $("#vs-loi"), kq = $("#vs-kq");
+  if (!d || !m){ loi.textContent = "Chọn ngày và tháng sinh của bạn."; var t = $("#the-sao"); t.classList.remove("rung"); void t.offsetWidth; t.classList.add("rung"); return; }
+  var ds = D.filter(function(x){ if (x.mat || !x.ns) return false; var p = x.ns.split("/"); return +p[0] === d && +p[1] === m; });
+  loi.textContent = "";
+  if (ds.length === 1){ hienSao(ds[0].id); return; }
+  if (ds.length > 1){ kq.innerHTML = '<p>Có '+ds.length+' người sinh ngày '+d+'/'+m+'. Bạn là ai?</p>' + ds.map(nutSao).join(""); ganSao(kq); return; }
+  kq.innerHTML = '<p>Ngày '+d+'/'+m+' chưa có trong dữ liệu nhà mình. Gõ tên của bạn ở ô trên nhé, rồi gửi ngày sinh vào nhóm để lần sau vào nhanh hơn.</p>';
+  $("#vs-ten").focus();
+}
+function hienSao(id){
+  var x = P[id];
+  veBauTroi($("#cay-vao"), id, true);
+  $("#buoc").innerHTML = '<div class="gap-sao"><div class="nho2">Đây là vì sao của bạn</div><h2>'+x.n+'</h2><div class="mo2">'+nhanNguoi(id)+' · đời '+doi(id)+'</div>'
+    + '<button class="nut-vao" id="vs-vao"><span class="sao4">✦</span> Đúng rồi, vào nhà</button>'
+    + '<button class="khong" id="vs-lai">Không phải tôi</button></div>';
+  $("#vs-vao").onclick = function(){ vaoNha(id); };
+  $("#vs-lai").onclick = function(){ veBauTroi($("#cay-vao"), null, false); buocMot(); };
+  $("#cong").scrollTo({top:0, behavior:"smooth"});
 }
 /* ===== TÌM VÌ SAO: đi từ nhà lớn vào nhà nhỏ ===== */
 function coGiaDinh(id){ var x = P[id]; return !x.sp && !x.som && ((CON[id]||[]).length || (VC[id]||[]).length) && demSong(id) > 0; }
@@ -1525,7 +1596,7 @@ function ganNut(){
   $("#buoc").scrollIntoView({behavior:"smooth", block:"end"});
 }
 function buocHai(){
-  var h = '<div class="bang"><h3>Bạn ở nhà nào?</h3><p>Chạm vào nhà lớn, rồi đi dần vào nhà của bạn. Hoặc gõ tên ngay bên dưới.</p>'
+  var h = '<div class="bang"><button class="lui" id="ve-cong">← Nhập ngày sinh</button><h3>Bạn ở nhà nào?</h3><p>Chạm vào nhà lớn, rồi đi dần vào nhà của bạn. Hoặc gõ tên ngay bên dưới.</p>'
     + '<input class="tim-ten" id="tim-ten" placeholder="🔍 Gõ tên bạn, ví dụ: Phượng, Dũng…"><div id="kq-ten"></div><div id="cap-goc">';
   GOC_NHA.forEach(function(g){
     var ds = g[1].filter(function(i){ return P[i] && demSong(i) > 0; });
@@ -1534,6 +1605,7 @@ function buocHai(){
   });
   h += '</div></div>';
   $("#buoc").innerHTML = h;
+  $("#ve-cong").onclick = buocMot;
   $("#tim-ten").oninput = function(){
     var q = this.value.trim().toLowerCase(), kq = $("#kq-ten");
     $("#cap-goc").style.display = q ? "none" : "";
@@ -1561,7 +1633,7 @@ function xemNha(id){
 function buocBa(nha){ xemNha(nha); }
 
 function buocBon(id, nha){
-  vaoNha(id); return; // tạm bỏ bước hỏi ngày sinh
+  hienSao(id); return; // chọn tên xong: hiện vì sao để xác nhận
   var x = P[id];
   var ng = '<option value="">Ngày</option>', th = '<option value="">Tháng</option>';
   for (var i=1;i<=31;i++) ng += '<option>'+i+'</option>';
@@ -1798,13 +1870,13 @@ var ALBUM = [
       { f:"2026-01-18-tat-nien-3.jpg", ghi:"", nguoi:[] },
       { f:"2026-01-18-tat-nien-6.jpg", ghi:"", nguoi:[] }
     ] },
-  { id:"mung-tho-70", ten:"Mừng thọ 70 ông bà Sách – Hiện", ngay:"", sx:20260100, noi:"",
+  { id:"mung-tho-70", ten:"Mừng thọ 70 ông bà Sách – Hiện", ngay:"9 tháng Giêng · 25/2/2026", sx:20260225, noi:"",
     mo:"Con cháu mừng thọ 70 tuổi ông Lê Hữu Sách và bà Vũ Thị Hiện.",
     anh:[
       { f:"mung-tho-70-1.jpg", ghi:"Tiệc mừng thọ", nguoi:[] },
       { f:"mung-tho-70-nhay.jpg", v:"mung-tho-70-nhay.mp4", ghi:"Cả nhà cùng nhảy mừng ông bà", nguoi:[] }
     ] },
-  { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"", sx:20250700, noi:"",
+  { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"2/2026", sx:20260211, noi:"",
     mo:"Kỷ niệm chuyến đi Tây Bắc.",
     anh:[
       { f:"tay-bac-1.jpg", ghi:"Nâng cốc chúc nhau", nguoi:[] },
