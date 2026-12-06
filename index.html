@@ -465,6 +465,38 @@ footer{color:var(--mo)}
 
 @media(min-width:700px){nav.tab{justify-content:center}}
 
+/* ===== 4 TAB CHIA ĐỀU ===== */
+nav.tab{overflow:visible;justify-content:center;gap:4px;padding:8px 10px 10px}
+nav.tab button{flex:1 1 0;max-width:150px;padding:9px 4px;font-size:14px;text-align:center}
+/* gạt xem */
+.gat{display:flex;background:var(--nen2);border-radius:30px;padding:4px;margin:4px 0 14px;max-width:320px}
+.gat button{flex:1;border:0;background:none;border-radius:30px;padding:8px 10px;font-weight:700;font-size:13.5px;color:var(--mo)}
+.gat button.on{background:#241914;color:#f3e6c8}
+details.vaive-hop{margin-bottom:14px}
+details.vaive-hop>summary{cursor:pointer;font-weight:700;font-family:'Lora',serif;font-size:16px;list-style:none;display:flex;align-items:center;gap:8px}
+details.vaive-hop>summary::-webkit-details-marker{display:none}
+details.vaive-hop>summary::after{content:"▾";margin-left:auto;color:var(--mo);transition:transform .2s}
+details.vaive-hop[open]>summary::after{transform:rotate(180deg)}
+details.vaive-hop .vaive{margin-top:10px}
+/* mới trong nhà */
+.moi-to{position:relative;display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#2a1d17 center 30%/cover no-repeat;box-shadow:var(--bong);color:#fff;text-align:left;font:inherit}
+@media(min-width:620px){.moi-to{aspect-ratio:16/9}}
+.moi-to::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,13,10,.85) 100%)}
+.moi-to .moi-chu{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.moi-to .moi-nhan{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;background:#e9c977;color:#140d0a;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+.moi-to b{display:block;font-family:'Lora',serif;font-size:22px;line-height:1.2}
+.moi-to small{opacity:.85;font-size:13px}
+#anh-moi.the{padding:0;border:0;background:none;box-shadow:none}
+/* chuyến đi */
+.album.chuyen .bia{background:linear-gradient(150deg,#1f5f7a,#2b8aa8 60%,#7cc4c9);display:grid;place-items:center;font-size:40px}
+.album.chuyen b{color:#1f5f7a}
+.khu-ke{margin-top:22px}
+.ke-mot{background:var(--trang);border:1px solid var(--vien);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14px}
+.ke-mot small{color:var(--mo)}
+details.goi-y{margin-top:22px;font-size:14px}
+details.goi-y>summary{cursor:pointer;color:var(--dat);font-weight:700}
+details.goi-y .cau-hoi{margin-top:8px}
+
 /* ===== ẢNH ===== */
 .av.co-anh{background-size:cover;background-position:center 25%;color:transparent}
 .ds-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -527,55 +559,50 @@ footer{color:var(--mo)}
 </div></header>
 
 <nav class="tab" id="tab">
-  <button data-t="chu" class="on">Trang chủ</button>
-  <button data-t="ai">Ai là ai</button>
-  <button data-t="cay">Cây</button>
-  <button data-t="goi">Gọi nhau là gì</button>
-  <button data-t="anh">Ảnh</button>
-  <button data-t="ss">Sầm Sơn 2026</button>
-  <button data-t="ke">Lời kể</button>
+  <button data-t="chu" class="on">Nhà mình</button>
+  <button data-t="gp">Gia phả</button>
+  <button data-t="goi">Gọi nhau</button>
+  <button data-t="kn">Kỷ niệm</button>
 </nav>
 
 <main>
 
-<!-- TRANG CHỦ -->
+<!-- NHÀ MÌNH -->
 <section class="trang on" id="chu">
+  <div class="the" id="anh-moi" style="display:none"></div>
   <div class="the" id="sap-toi"></div>
   <div class="the" id="tuong-nho"></div>
-  <div class="the" id="anh-moi" style="display:none"></div>
   <div class="so" id="so" style="margin-top:0"></div>
-  <div class="the">
-    <h3 class="tieu" style="font-size:17px">Vai vế trong nhà mình</h3>
+</section>
+
+<!-- GIA PHẢ -->
+<section class="trang" id="gp">
+  <h2 class="tieu">Gia phả</h2>
+  <div class="gat" id="gat"><button data-c="nha" class="on">Theo nhà</button><button data-c="cay">Theo cây</button></div>
+  <details class="the vaive-hop"><summary>Vai vế trong nhà mình</summary>
     <ul class="vaive">
       <li>Cụ kị lấy hai bà: <b>bên bố ông Đắc là anh</b>, bên bố ông Mậu là em. Ông Đắc và ông Mậu là anh em con chú con bác.</li>
       <li>Con ông Đắc: <b>ông Sích (trưởng)</b> → bà Bách → ông Sách. Ông Sích là con cụ Dương Thị Nhạc (vợ cả); ba anh chị Địch, Lục, Sước mất khi 2–3 tuổi, nên ông Sích sinh sau bà Bách, ông Sách mà vẫn là trưởng. Bà Bách, ông Sách là con cụ Nguyễn Thị Phương.</li>
       <li>Con bố ông Mậu và cụ Phạm Thị Dù: bà Hạt Sắc → ông Mậu → bà Cầu → ông Tỵ.</li>
       <li>Con ông Tỵ và bà Nguyễn Thị Môn: cô Sinh → chú Khánh → chú Thành → chú Đoàn → chú Đức → cô Huyền → cô Hạnh → chú Hậu.</li>
     </ul>
-    <div class="chu-y" id="cung-goc"></div>
+        <div class="chu-y" id="cung-goc"></div>
     <div class="chu-y"><b>Nhà mình gọi theo vai, không theo tuổi.</b> Người thuộc nhánh trên thì là anh, chị, bác, dù có ít tuổi hơn. Khi đã vào nhà bằng tên mình, mọi trang đều hiện bạn gọi từng người là gì.</div>
+  </details>
+  <div id="xem-nha">
+    <input class="tim" id="tim" placeholder="🔍 Tìm tên, ví dụ: Phượng, Dũng, Hưng…">
+    <div class="loc" id="loc">
+      <button data-n="tat" class="on">Tất cả</button>
+      <button data-n="anh">Bên ông Đắc</button>
+      <button data-n="em">Bên ông Mậu</button>
+    </div>
+    <div id="ds-nha"></div>
   </div>
-</section>
-
-<!-- AI LÀ AI -->
-<section class="trang" id="ai">
-  <h2 class="tieu">Ai là ai</h2>
-  <p class="dan">Mỗi ô là một nhà. Bấm vào tên để xem bố mẹ, anh chị em, con cái.</p>
-  <input class="tim" id="tim" placeholder="🔍 Tìm tên, ví dụ: Phượng, Dũng, Hưng…">
-  <div class="loc" id="loc">
-    <button data-n="tat" class="on">Tất cả</button>
-    <button data-n="anh">Bên ông Đắc</button>
-    <button data-n="em">Bên ông Mậu</button>
+  <div id="xem-cay" style="display:none">
+    <p class="dan">Viền đỏ: bên ông Đắc (bên anh). Viền xanh: bên ông Mậu (bên em). Bấm ▸ để mở nhánh, bấm tên để xem chi tiết.</p>
+    <div class="cay-nut"><button id="mo-het">Mở hết</button><button id="dong-het">Thu gọn</button></div>
+    <div class="cay" id="cay-ve"></div>
   </div>
-  <div id="ds-nha"></div>
-</section>
-
-<!-- CÂY -->
-<section class="trang" id="cay">
-  <h2 class="tieu">Cây đại gia đình</h2>
-  <p class="dan">Viền đỏ: bên ông Đắc (bên anh). Viền xanh: bên ông Mậu (bên em). Bấm ▸ để mở nhánh, bấm tên để xem chi tiết.</p>
-  <div class="cay-nut"><button id="mo-het">Mở hết</button><button id="dong-het">Thu gọn</button></div>
-  <div class="cay" id="cay-ve"></div>
 </section>
 
 <!-- GỌI NHAU -->
@@ -590,40 +617,14 @@ footer{color:var(--mo)}
   <div class="the kq" id="g-kq"></div>
 </section>
 
-<!-- SẦM SƠN -->
-<!-- ẢNH -->
-<section class="trang" id="anh">
-  <h2 class="tieu">Ảnh nhà mình</h2>
-  <p class="dan">Ảnh chọn lọc theo từng dịp. Bấm vào ảnh để xem lớn, xem trong ảnh có ai và bạn gọi người đó là gì.</p>
+<!-- KỶ NIỆM -->
+<section class="trang" id="kn">
+  <h2 class="tieu">Kỷ niệm</h2>
+  <p class="dan">Ảnh các dịp và những chuyến đi của nhà mình. Bấm vào ảnh để xem lớn, xem trong ảnh có ai và bạn gọi người đó là gì.</p>
   <div id="anh-noi"></div>
-</section>
-
-<section class="trang sk" id="ss">
-  <div class="sk-dau">
-    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div>
-    <h2>🌊 Biển Sầm Sơn 2026</h2>
-    <div class="chips"><span>📅 14 – 16/6/2026</span><span>📍 Vila Thắng Thảo, Sầm Sơn, Thanh Hóa</span><span>⏱ 3 ngày 2 đêm</span></div>
-  </div>
-  <div class="sk-so">
-    <div><b>12</b><span>Gia đình</span></div>
-    <div><b>51</b><span>Thành viên</span></div>
-    <div><b>6</b><span>Trẻ &lt; 6 tuổi</span></div>
-    <div><b>6</b><span>Mâm cỗ (DK)</span></div>
-  </div>
-  <div class="the pc">
-    <b>Trưởng đoàn:</b> Ông Lê Hữu Sách · <b>Thủ quỹ:</b> Chị Thủy<br>
-    <b>Xe &amp; Vila:</b> Chị Lan · <b>Y tế:</b> Bác sĩ Hoa Súng
-  </div>
-  <button class="in-nut" id="in-ss">🖨️ In danh sách</button>
-  <div class="luoi" id="ss-ds"></div>
-</section>
-
-<!-- LỜI KỂ -->
-<section class="trang" id="ke">
-  <h2 class="tieu">Lời kể</h2>
-  <p class="dan">Chuyện các cụ chỉ người lớn trong nhà còn nhớ. Mỗi lần ngồi uống nước, hỏi một câu, ghi âm hoặc ghi lại, rồi gửi vào nhóm để đưa lên đây.</p>
-  <div class="the">
-    <h3 class="tieu" style="font-size:16px">Gợi ý câu hỏi</h3>
+  <div class="khu-ke" id="ke-khu" style="display:none"></div>
+  <details class="goi-y"><summary>Gợi ý hỏi ông bà để ghi lời kể</summary>
+    <p class="dan" style="margin:8px 0 0">Mỗi lần ngồi uống nước, hỏi một câu, ghi âm hoặc ghi lại, rồi gửi vào nhóm để đưa lên đây.</p>
     <ol class="cau-hoi">
       <li>Cụ Đắc làm nghề gì? Tính cụ thế nào, cụ hay dặn con cháu điều gì?</li>
       <li>Cụ Dương Thị Nhạc, cụ Nguyễn Thị Phương quê ở đâu? Ngày xưa các cụ về với nhau thế nào?</li>
@@ -634,8 +635,7 @@ footer{color:var(--mo)}
       <li>Món ăn, câu nói, nếp nhà nào của các cụ mà con cháu nên giữ?</li>
       <li>Kỷ niệm đáng nhớ nhất của ông bà với anh chị em mình là gì?</li>
     </ol>
-  </div>
-  <div class="ke" id="ke-ds"></div>
+  </details>
 </section>
 
 </main>
@@ -784,7 +784,7 @@ var D = [
  {id:"klam", n:"Nguyễn Khắc Lâm", s:"Khắc Lâm", g:"m", p:"phuong", o:2}
 ];
 
-/* Chuyến Sầm Sơn 2026 — theo danh sách đi */
+/* Chuyến Sầm Sơn 2026 — theo danh sách đi (hiện thành thẻ chuyến đi trong tab Kỷ niệm) */
 var SAM_SON = [
  ["Nhà ông Sích", ["thanhS","hung2","dthai","anH","long"]],
  ["Nhà anh Bình", ["binh","vananh","thu","nguyen"]],
@@ -800,8 +800,10 @@ var SAM_SON = [
  ["Nhà Phượng Ớt", ["phuong","truan","nquynh","klam"]]
 ];
 
-/* Người lớn để ghi lời kể */
-var LOI_KE = ["mon","lo","sich","thanhS","bach","sach","hien","loan","dtloan","hoa"];
+/* LỜI KỂ — gắn vào từng người. Chỉ hiện khi đã có nội dung.
+   Ví dụ: "mon": [ { ngay:"12/2026", nd:"Ngày xưa nhà cụ ở…", ghi:"Anh Hùng ghi lại" } ] */
+var LOI_KE = {
+};
 
 /* ==========================================================
    CẤU TRÚC
@@ -1100,23 +1102,30 @@ function veGoi(){
   kq.innerHTML = h;
 }
 
-/* --- Sầm Sơn --- */
-function veSS(){
+/* --- Chuyến đi --- */
+var CHUYEN_DI = [
+  { id:"ss2026", ten:"Biển Sầm Sơn", ngay:"14 – 16/6/2026", noi:"Vila Thắng Thảo, Sầm Sơn, Thanh Hóa", dai:"3 ngày 2 đêm", ds:SAM_SON, anh:[] }
+];
+function veSS(ds){
   var h = "", stt = 0;
-  SAM_SON.forEach(function(nh){
+  ds.forEach(function(nh){
     h += '<div class="nha"><div class="dau-nha"><span class="ten-nha">🏠 '+nh[0]+'</span><span class="nhan">'+nh[1].length+' người</span></div><div class="ds">';
     nh[1].forEach(function(id){ stt++; var x=P[id];
       h += '<button class="nguoi" data-id="'+id+'">'+av(id)+'<span class="t">'+stt+'. '+x.n+'<small>'+nhanNguoi(id)+'</small></span>'+nhanGoi(id)+'</button>';
     });
     h += '</div></div>';
   });
-  $("#ss-ds").innerHTML = h;
+  return h;
 }
 
 /* --- Lời kể --- */
+function keMot(k){ return '<div class="ke-mot">'+k.nd+(k.ngay||k.ghi?'<div><small>'+[k.ghi,k.ngay].filter(Boolean).join(" · ")+'</small></div>':'')+'</div>'; }
 function veKe(){
-  $("#ke-ds").innerHTML = LOI_KE.map(function(id){
-    return '<div class="the">'+av(id)+'<div><b>'+P[id].n+'</b><small>'+nhanNguoi(id)+' · đời '+doi(id)+'</small>'+(BAN&&BAN!==id?'<div style="margin-top:6px">'+nhanGoi(id)+'</div>':'')+'<div class="trong">Chưa có lời kể.</div></div></div>';
+  var o = $("#ke-khu"), ids = Object.keys(LOI_KE).filter(function(id){ return P[id] && LOI_KE[id].length; });
+  if (!ids.length){ o.style.display = "none"; return; }
+  o.style.display = "";
+  o.innerHTML = '<h3 class="tieu" style="font-size:19px">Lời kể</h3>' + ids.map(function(id){
+    return '<div class="the" style="margin-top:10px"><button class="nguoi" data-id="'+id+'">'+av(id)+'<span class="t">'+P[id].n+'<small>'+nhanNguoi(id)+'</small></span>'+nhanGoi(id)+'</button>'+LOI_KE[id].map(keMot).join("")+'</div>';
   }).join("");
 }
 
@@ -1143,6 +1152,7 @@ function moHoSo(id){
     h += ds("Các con", CON[id]||[]);
   }
   if (x.ghi) h += '<div class="ghi">'+x.ghi+'</div>';
+  if (LOI_KE[id] && LOI_KE[id].length) h += '<h4>Lời kể</h4>' + LOI_KE[id].map(keMot).join("");
   if (BAN && BAN !== id) h += '<button class="xem-goi" data-goi="'+id+'">Xem đường nối và giải thích</button>';
   $("#hoso-hop").innerHTML = h;
   $("#hoso").classList.add("on");
@@ -1525,8 +1535,8 @@ function xemNha(id){
 function buocBa(nha){ xemNha(nha); }
 
 function buocBon(id, nha){
+  vaoNha(id); return; // tạm bỏ bước hỏi ngày sinh
   var x = P[id];
-  if (!x.ns){ vaoNha(id); return; }
   var ng = '<option value="">Ngày</option>', th = '<option value="">Tháng</option>';
   for (var i=1;i<=31;i++) ng += '<option>'+i+'</option>';
   for (var j=1;j<=12;j++) th += '<option>'+j+'</option>';
@@ -1739,14 +1749,25 @@ var ALB_MO = null, DEN = {ds:[], i:0};
 function nguonAnh(f, lon){ return THU_MUC_ANH + (lon ? "lon/" : "nho/") + f; }
 function veAnh(){
   var noi = $("#anh-noi"); if (!noi) return;
-  if (!ALBUM.length){
+  if (!ALBUM.length && !CHUYEN_DI.length){
     noi.innerHTML = '<div class="the anh-trong"><div class="to">📷</div><b>Đang gom ảnh</b><div style="margin-top:6px">Ai có ảnh đẹp các dịp cưới hỏi, Tết, sinh nhật, du lịch, ảnh xưa của ông bà… gửi vào nhóm Zalo để đưa lên đây.</div></div>';
     return;
   }
   if (ALB_MO){
+    var cd = CHUYEN_DI.filter(function(x){ return x.id===ALB_MO; })[0];
+    if (cd){
+      var so = 0; cd.ds.forEach(function(n){ so += n[1].length; });
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="sk-dau" style="margin-top:6px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div><h2>🌊 '+cd.ten+'</h2><div class="chips"><span>📅 '+cd.ngay+'</span><span>📍 '+cd.noi+'</span><span>⏱ '+cd.dai+'</span></div></div>'
+        + '<div class="sk-so" style="grid-template-columns:repeat(2,1fr)"><div><b>'+cd.ds.length+'</b><span>Gia đình</span></div><div><b>'+so+'</b><span>Người đi</span></div></div>'
+        + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'" style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
+        + '<div class="luoi sk">'+veSS(cd.ds)+'</div>';
+      $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
+      var la = noi.querySelector(".luoi-anh"); if (la) la.onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(cd, +b.dataset.i); };
+      return;
+    }
     var a = ALBUM.filter(function(x){ return x.id===ALB_MO; })[0];
     if (a){
-      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả album</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'" style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="Ảnh '+(i+1)+'"></button>'; }).join("")+'</div>';
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'" style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="Ảnh '+(i+1)+'"></button>'; }).join("")+'</div>';
       $("#ve-album").onclick = function(){ ALB_MO=null; veAnh(); };
       noi.querySelector(".luoi-anh").onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(a, +b.dataset.i); };
       return;
@@ -1756,16 +1777,20 @@ function veAnh(){
   noi.innerHTML = '<div class="ds-album">'+ALBUM.map(function(a){
     var bia = a.bia || (a.anh[0] && a.anh[0].f);
     return '<button class="album" data-a="'+a.id+'"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</small></div></button>';
+  }).join("")+CHUYEN_DI.map(function(c){
+    var so = 0; c.ds.forEach(function(n){ so += n[1].length; });
+    var bia = c.anh[0] ? ' style="background-image:url(\''+nguonAnh(c.anh[0].f)+'\')"' : '';
+    return '<button class="album chuyen" data-a="'+c.id+'"><div class="bia"'+bia+'>'+(bia?'':'🌊')+'</div><div class="chu"><b>'+c.ten+'</b><small>'+c.ngay.replace(/\s/g,"")+' · '+so+' người</small></div></button>';
   }).join("")+'</div>';
-  noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); window.scrollTo({top:$("#anh").offsetTop-60,behavior:"smooth"}); };
+  noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
 function veAnhMoi(){
   var o = $("#anh-moi"); if (!o) return;
   if (!ALBUM.length){ o.style.display="none"; return; }
   var a = ALBUM[0], bia = a.bia || a.anh[0].f;
   o.style.display="";
-  o.innerHTML = '<h3 class="tieu" style="font-size:16px;margin-bottom:10px">Album mới</h3><div class="anh-moi" style="cursor:pointer" id="anh-moi-mo"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div><div><b>'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+'</div></div></div>';
-  $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("anh"); };
+  o.innerHTML = '<button class="moi-to" id="anh-moi-mo" style="background-image:url(\''+nguonAnh(bia,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Mới trong nhà</span><b>'+a.ten+'</b><small>'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+' · bấm để xem</small></span></button>';
+  $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("kn"); };
 }
 function moDen(a, i){ DEN = {a:a, i:i}; veDen(); $("#den").classList.add("on"); document.body.style.overflow="hidden"; }
 function dongDen(){ $("#den").classList.remove("on"); document.body.style.overflow=""; }
@@ -1795,7 +1820,7 @@ function lapDen(){
   $("#den .khung").addEventListener("touchend", function(e){ if (x0===null) return; var d=e.changedTouches[0].clientX-x0; x0=null; if (d>50) $("#den-truoc").click(); else if (d<-50) $("#den-sau").click(); });
 }
 
-function veHet(){ veChu(); veAi(); veCay(); veSS(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); }
+function veHet(){ veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); }
 
 function khoiDong(){
   lapDen();
@@ -1813,7 +1838,7 @@ function khoiDong(){
   $("#g-doi").onclick = function(){ var a=$("#g-a").value; $("#g-a").value=$("#g-b").value; $("#g-b").value=a; veGoi(); };
   $("#mo-het").onclick = function(){ document.querySelectorAll("#cay-ve details").forEach(function(d){ d.open = true; }); };
   $("#dong-het").onclick = function(){ document.querySelectorAll("#cay-ve details").forEach(function(d,i){ d.open = i===0; }); };
-  $("#in-ss").onclick = function(){ document.body.classList.add("in-ss"); window.print(); setTimeout(function(){ document.body.classList.remove("in-ss"); }, 500); };
+  $("#gat").onclick = function(e){ var b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#gat button").forEach(function(x){ x.classList.toggle("on", x===b); }); $("#xem-nha").style.display = b.dataset.c==="nha" ? "" : "none"; $("#xem-cay").style.display = b.dataset.c==="cay" ? "" : "none"; };
   document.body.addEventListener("click", function(e){
     var g = e.target.closest("[data-goi]");
     if (g){ $("#g-a").value = BAN; $("#g-b").value = g.dataset.goi; $("#hoso").classList.remove("on"); veGoi(); sang("goi"); return; }
