@@ -764,15 +764,15 @@ var D = [
  {id:"binh", n:"Lê Hữu Bình", s:"Bình", g:"m", p:"sich", o:1},
  {id:"vananh", ns:"31/8", nam:1987, n:"Nguyễn Thị Vân Anh", s:"Vân Anh", g:"f", sp:"binh"},
  {id:"bang", ns:"28/2", n:"Lê Thị Bằng", s:"Bằng", g:"f", p:"sich", o:2},
- {id:"bang_c1", tt:1, n:"Chồng trước của chị Bằng (chưa rõ tên)", s:"chồng trước", g:"m", sp:"bang"},
- {id:"diep", n:"Điệp", s:"Điệp", g:"m", sp:"bang", ghi:"Chồng sau của chị Bằng. Chưa rõ họ."},
+ {id:"bang_c1", tt:1, ly:1, n:"Bố của cháu Quang (chưa rõ tên)", s:"bố Quang", g:"m", sp:"bang"},
+ {id:"diep", n:"Điệp", s:"Điệp", g:"m", sp:"bang", ghi:"Chưa rõ họ."},
  {id:"hung2", ns:"30/5", nam:1991, n:"Lê Hữu Hưng", s:"Hưng", g:"m", p:"sich", o:3},
  {id:"dthai", ns:"10/10", nam:1991, n:"Đoàn Thị Hải", s:"Hải", g:"f", sp:"hung2"},
  // Đời 5 — nhà bà Bách
  {id:"thinh", ns:"14/4", n:"Đỗ Văn Thịnh", s:"Thịnh", g:"m", p:"bach", o:1},
  {id:"hiep", n:"Hiệp", s:"Hiệp", g:"f", sp:"thinh", ghi:"Chưa rõ họ."},
- {id:"thanhB", n:"Đỗ Văn Thanh", s:"Thanh", g:"m", p:"bach", o:2, ghi:"Đã chia tay chị Xuân khoảng 20 năm, nay ở cùng bà Bách."},
- {id:"xuan", ly:1, n:"Xuân", s:"Xuân", g:"f", sp:"thanhB", ghi:"Vợ cũ của anh Thanh, đã chia tay khoảng 20 năm. Chưa rõ họ."},
+ {id:"thanhB", n:"Đỗ Văn Thanh", s:"Thanh", g:"m", p:"bach", o:2, ghi:"Ở cùng bà Bách."},
+ {id:"xuan", ly:1, n:"Xuân", s:"Xuân", g:"f", sp:"thanhB", ghi:"Chưa rõ họ."},
  {id:"thuy", ns:"26/3", nam:1981, n:"Đỗ Thị Thủy", s:"Thủy", g:"f", p:"bach", o:3},
  {id:"duyen", ns:"18/2", nam:1979, n:"Dương Văn Duyên", s:"Duyên", g:"m", sp:"thuy"},
  {id:"trung", n:"Đỗ Thành Trung", s:"Trung", g:"m", p:"bach", o:4},
@@ -800,7 +800,7 @@ var D = [
  {id:"nhi", n:"Lê Ngọc Nhi", s:"Nhi", g:"f", p:"binh", o:1},
  {id:"thu", n:"Lê Ngọc Thư", s:"Thư", g:"f", p:"binh", o:2},
  {id:"nguyen", n:"Lê Hữu Nguyên", s:"Nguyên", g:"m", p:"binh", o:3},
- {id:"quang", n:"Quang", s:"Quang", g:"m", p:"bang", o:1, me:"bang_c1", ghi:"Con chị Bằng với chồng trước. Họ theo bố, chưa rõ."},
+ {id:"quang", n:"Quang", s:"Quang", g:"m", p:"bang", o:1, me:"bang_c1", ghi:"Họ theo bố, chưa rõ."},
  {id:"xmai", n:"Xuân Mai", s:"Xuân Mai", g:"f", p:"bang", o:2, me:"diep", ghi:"Con chị Bằng và anh Điệp. Họ theo bố, chưa rõ."},
  {id:"mi", n:"Mi", s:"Mi", g:"f", p:"bang", o:3, me:"diep", ghi:"Con chị Bằng và anh Điệp. Họ theo bố, chưa rõ."},
  {id:"tung", n:"Đỗ Tùng", s:"Tùng", g:"m", p:"thanhB", o:1, me:"xuan", ghi:"Tên đệm chưa rõ."},
@@ -983,7 +983,7 @@ function doiVC(r, B){ // B là vợ/chồng của người S mà A gọi theo r
     case "di":  t = "chú"; ghi = "Chồng của dì "+P[S].s+" (có nơi gọi dượng)."; break;
     case "caudi": t = f ? "mợ" : "chú"; break;
   }
-  if (P[B].ly) ghi = (ghi ? ghi.replace(/\.$/,'') + ' (đã chia tay).' : 'Đã chia tay.');
+  if (P[B].ly) ghi = "";
   return {k:r.k+"_vc", t:t, ghi:ghi, base:r};
 }
 
@@ -1029,7 +1029,8 @@ function nhanNguoi(id){
   var x = P[id];
   if (x.som) return "con " + P[x.p].s + " · mất khi còn nhỏ";
   var them = x.mat ? " · đã mất" : "";
-  if (x.sp) return (x.ly ? (x.g === "f" ? "vợ cũ " : "chồng cũ ") : (x.g === "f" ? "vợ " : "chồng ")) + P[x.sp].s + them;
+  if (x.sp && x.ly){ var cc = (CON[x.sp]||[]).filter(function(c){ return P[c].me === id; }).map(function(c){ return P[c].s; }); return cc.length ? (x.g === "f" ? "mẹ " : "bố ") + cc.join(", ") + them : them.slice(3); }
+  if (x.sp) return (x.g === "f" ? "vợ " : "chồng ") + P[x.sp].s + them;
   if (x.p) return "con " + P[x.p].s + them;
   return them.slice(3);
   if (x.sp) return (x.g==="f" ? "vợ " : "chồng ") + P[x.sp].s;
@@ -1215,7 +1216,7 @@ function moHoSo(id){
   function ds(tieu, ids){ if (!ids.length) return ""; return '<h4>'+tieu+'</h4>'+ids.map(dongNguoi).join(""); }
   if (x.sp){
     if (x.pc) h += ds("Bố mẹ", [x.pc].concat(x.pm ? [x.pm] : []));
-    h += ds(x.g==="f"?"Chồng":"Vợ", [x.sp]);
+    if (!x.ly) h += ds(x.g==="f"?"Chồng":"Vợ", [x.sp]);
     h += ds("Các con", (CON[x.sp]||[]).filter(function(c){ return !P[c].me || P[c].me===id; }));
   } else {
     var bm = []; if (x.p){ bm.push(x.p); var me = x.me || ((VC[x.p]||[]).length===1 ? VC[x.p][0] : null); if (me) bm.push(me); }
@@ -1819,9 +1820,18 @@ function xungHo(id){
   if (r.k === "vc") return x.s;
   return tenGoi(r, id);
 }
+/* Lời chào riêng cho người thân đặc biệt. Khung giờ: sang 4–10, trua 10–13, chieu 13–18, toi 18–21, khuya 21–4 */
+var LOI_RIENG = {
+  my: { ten:"vợ yêu Mỹ Bờm",
+    sang:["Chào buổi sáng, vợ yêu Mỹ Bờm!", "☀️ Vợ đang làm gì thế! ^^"],
+    trua:["Trưa rồi, vợ yêu Mỹ Bờm!", "🍚 Vợ ăn trưa chưa? Đang làm gì thế! ^^"],
+    chieu:["Chào buổi chiều, vợ yêu Mỹ Bờm!", "Vợ đang làm gì thế! ^^"],
+    toi:["Buổi tối ấm áp, vợ yêu Mỹ Bờm!", "Vợ đang làm gì thế! ^^"],
+    khuya:["Chúc vợ yêu Mỹ Bờm ngủ ngon!", "🌙 Khuya rồi, vợ ngủ sớm đi nhé ^^"] }
+};
 function loiChao(id){
   var x = P[id], t = new Date(), gio = t.getHours(), d = t.getDate(), m = t.getMonth()+1;
-  var am = AM.duongSangAm(d, m, t.getFullYear()), ad = am[0], amm = am[1], ten = xungHo(id), Ten = ten.charAt(0).toUpperCase() + ten.slice(1);
+  var am = AM.duongSangAm(d, m, t.getFullYear()), ad = am[0], amm = am[1], rg = LOI_RIENG[id], ten = rg ? rg.ten : xungHo(id), Ten = ten.charAt(0).toUpperCase() + ten.slice(1);
   var homNayLa = function(ddmm, laAm){ if (!ddmm) return false; var p = ddmm.split("/"); return laAm ? (+p[0] === ad && +p[1] === amm && !am[3]) : (+p[0] === d && +p[1] === m); };
   // 1. sinh nhật của chính mình
   if (homNayLa(x.ns) || homNayLa(x.nsAm, true)) return {chao:"Chúc mừng sinh nhật " + ten + "!", dip:"🎂 Cả nhà chúc " + ten + " tuổi mới thật nhiều sức khỏe và niềm vui.", loai:"sn"};
@@ -1837,6 +1847,7 @@ function loiChao(id){
   if (!dip && ad === 15) dip = "🌕 Hôm nay ngày Rằm tháng " + amm + " âm lịch.";
   if (!dip && amm === 12 && ad >= 24) dip = "🧧 Sắp Tết rồi — còn " + Math.round((new Date(AM.amSangDuong(1,1,am[2]+1,0)[2], AM.amSangDuong(1,1,am[2]+1,0)[1]-1, AM.amSangDuong(1,1,am[2]+1,0)[0]) - homNay())/86400000) + " ngày nữa.";
   // 4. theo buổi
+  if (rg){ var kg = gio < 4 || gio >= 21 ? "khuya" : gio < 10 ? "sang" : gio < 13 ? "trua" : gio < 18 ? "chieu" : "toi"; return {chao:rg[kg][0], dip: dip ? dip + " " + rg[kg][1] : rg[kg][1], loai:"sn"}; }
   var chao = gio < 4 ? "Khuya rồi, " + ten : gio < 10 ? "Chào buổi sáng, " + ten : gio < 13 ? "Buổi trưa an lành, " + ten : gio < 18 ? "Chào buổi chiều, " + ten : gio < 22 ? "Buổi tối ấm áp, " + ten : "Khuya rồi, " + ten;
   if (!dip && (gio >= 22 || gio < 4)) dip = "🌙 Nghỉ sớm cho khỏe nhé.";
   return {chao:chao, dip:dip, loai:"buoi"};
