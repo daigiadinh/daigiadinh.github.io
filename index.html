@@ -503,7 +503,10 @@ details.vaive-hop .vaive{margin-top:10px}
 .moi-to .moi-nhan{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;background:#e9c977;color:#140d0a;border-radius:20px;padding:3px 10px;margin-bottom:8px}
 .moi-to b{display:block;font-family:'Lora',serif;font-size:22px;line-height:1.2}
 .moi-to small{opacity:.85;font-size:13px}
-#anh-moi.the{padding:0;border:0;background:none;box-shadow:none}
+#anh-moi.the,#dai-dien.the{padding:0;border:0;background:none;box-shadow:none}
+#dai-dien .moi-to{aspect-ratio:4/3;background-position:center 45%}
+@media(min-width:620px){#dai-dien .moi-to{aspect-ratio:16/9}}
+#dai-dien .moi-nhan{background:#fbf0d2}
 /* chuyến đi */
 .album.chuyen .bia{background:linear-gradient(150deg,#1f5f7a,#2b8aa8 60%,#7cc4c9);display:grid;place-items:center;font-size:40px}
 .album.chuyen b{color:#1f5f7a}
@@ -621,6 +624,7 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 <!-- NHÀ MÌNH -->
 <section class="trang on" id="chu">
+  <div class="the" id="dai-dien" style="display:none"></div>
   <div class="the" id="anh-moi" style="display:none"></div>
   <div class="the" id="sap-toi"></div>
   <div class="the" id="tuong-nho"></div>
@@ -1167,7 +1171,15 @@ var CHUYEN_DI = [
       { f:"2026-06-sam-son-06.jpg", ghi:"Hoàng hôn trên biển" },
       { f:"2026-06-sam-son-07.jpg", ghi:"" },
       { f:"2026-06-sam-son-09.jpg", ghi:"" },
+      { f:"2026-06-sam-son-sang-2.jpg", ghi:"Tắm biển lúc bình minh" },
+      { f:"2026-06-sam-son-sang-1.jpg", ghi:"Sáng sớm ngâm mình dưới biển" },
       { f:"2026-06-sam-son-01.jpg", ghi:"Các cháu sẵn sàng lên đường" },
+      { f:"2026-06-sam-son-len-xe.jpg", ghi:"Lên xe đi chơi" },
+      { f:"2026-06-sam-son-qt-1.jpg", ghi:"Dừa và Mixue ở quảng trường biển Sầm Sơn", nguoi:["phuc","phong"] },
+      { f:"2026-06-sam-son-qt-2.jpg", ghi:"Hai anh em buổi tối", nguoi:["phuc","phong"] },
+      { f:"2026-06-sam-son-ks.jpg", ghi:"Dạo tối quanh khách sạn" },
+      { f:"2026-06-sam-son-tro-choi.jpg", v:"2026-06-sam-son-tro-choi.mp4", ghi:"Trò chơi tập thể ở vila" },
+      { f:"2026-06-sam-son-karaoke.jpg", v:"2026-06-sam-son-karaoke.mp4", ghi:"Hát karaoke ở vila" },
       { f:"2026-06-sam-son-02.jpg", ghi:"Mâm cơm chung ở vila" },
       { f:"2026-06-sam-son-03.jpg", ghi:"" },
       { f:"2026-06-sam-son-05.jpg", ghi:"Mua hải sản" },
@@ -1886,10 +1898,18 @@ var ALBUM = [
       { f:"2026-12-03-lien-hoan-1.jpg", ghi:"Tối 3/12 · văn nghệ trên sân khấu", nguoi:[] },
       { f:"2026-12-03-anh-doi.jpg", ghi:"Tối 3/12 · con gái và bố", nguoi:[] }
     ] },
-  { id:"lien-hoan-2-9", ten:"Liên hoan mừng Quốc khánh 2/9", ngay:"1/9/2026", sx:20260901, noi:"",
-    mo:"Cả nhà liên hoan dịp 2/9, ăn ngày 1/9: làm lươn, nướng ngô, hát karaoke, đốt pháo hoa.",
-    bia:"2026-09-01-lien-hoan-3.jpg",
+  { id:"lien-hoan-2-9", ten:"Liên hoan 2/9 · Sinh nhật Trang, Mixue và chị Vân Anh", ngay:"1/9/2026", sx:20260901, noi:"",
+    mo:"Cả nhà liên hoan dịp Quốc khánh, ăn tối 1/9, kết hợp mừng sinh nhật chung cho ba người: Trang (2/9), cháu Phong – Mixue (31/8) và chị Vân Anh (31/8). Có bánh kem, làm lươn, nướng ngô, hát karaoke, đốt pháo hoa.",
+    bia:"2026-09-01-sn-quay-banh.jpg",
     anh:[
+      { f:"2026-09-01-sn-quay-banh.jpg", ghi:"Các cháu quây quanh bánh sinh nhật", nguoi:[] },
+      { f:"2026-09-01-sn-hat-mung.jpg", v:"2026-09-01-sn-hat-mung.mp4", ghi:"Cả nhà hát mừng sinh nhật", nguoi:[] },
+      { f:"2026-09-01-sn-banh-1.jpg", ghi:"Trang và dì Nhung bưng bánh sinh nhật", nguoi:["qtrang","nhung"] },
+      { f:"2026-09-01-sn-banh-2.jpg", ghi:"Trang và dì Nhung", nguoi:["qtrang","nhung"] },
+      { f:"2026-09-01-sn-dua-mixue.jpg", ghi:"Dừa và Mixue trước màn hình chúc mừng sinh nhật", nguoi:["phuc","phong"] },
+      { f:"2026-09-01-sn-dua-mixue-nhay.jpg", v:"2026-09-01-sn-dua-mixue-nhay.mp4", ghi:"Dừa và Mixue nhún nhảy", nguoi:["phuc","phong"] },
+      { f:"2026-09-01-sn-quay-banh-2.jpg", ghi:"Chuẩn bị thổi nến", nguoi:[] },
+      { f:"2026-09-01-sn-an-uong.jpg", v:"2026-09-01-sn-an-uong.mp4", ghi:"Ngồi chiếu ăn uống ngoài sân", nguoi:[] },
       { f:"2026-09-01-lien-hoan-3.jpg", ghi:"Tối liên hoan ngoài sân", nguoi:[] },
       { f:"2026-09-01-lien-hoan-karaoke.jpg", v:"2026-09-01-lien-hoan-karaoke.mp4", ghi:"Các cháu hát karaoke", nguoi:[] },
       { f:"2026-09-01-lien-hoan-phao-hoa.jpg", v:"2026-09-01-lien-hoan-phao-hoa.mp4", ghi:"Pháo hoa đêm liên hoan", nguoi:[] },
@@ -1905,9 +1925,15 @@ var ALBUM = [
       { f:"2026-03-sinh-nhat-thuy-2.jpg", ghi:"Bánh 45 tuổi", nguoi:["thuy"] }
     ] },
   { id:"tat-nien-2026", ten:"Tất niên gia đình", ngay:"18/1/2026", sx:20260118, noi:"",
-    mo:"Liên hoan cuối năm của nhà mình.",
-    bia:"2026-01-18-tat-nien-4.jpg",
+    mo:"Liên hoan cuối năm của nhà mình. Cả đại gia đình chụp chung một khung hình dưới phông Tất niên gia đình.",
+    bia:"2026-01-18-tat-nien-chung.jpg",
     anh:[
+      { f:"2026-01-18-tat-nien-chung.jpg", ghi:"Cả đại gia đình chụp chung", nguoi:[] },
+      { f:"2026-01-18-tat-nien-cac-cu.jpg", ghi:"Các ông bà hàng ghế đầu", nguoi:[] },
+      { f:"2026-01-18-tat-nien-chung-2.jpg", ghi:"Thêm một kiểu chụp chung", nguoi:[] },
+      { f:"2026-01-18-tat-nien-sang.jpg", ghi:"Buổi sáng nhặt rau chuẩn bị", nguoi:[] },
+      { f:"2026-01-18-tat-nien-nau.jpg", ghi:"Các anh em vào bếp", nguoi:[] },
+      { f:"2026-01-18-tat-nien-nhay.jpg", v:"2026-01-18-tat-nien-nhay.mp4", ghi:"Nhảy múa đêm tất niên", nguoi:[] },
       { f:"2026-01-18-tat-nien-1.jpg", ghi:"Tất niên gia đình", nguoi:[] },
       { f:"2026-01-18-tat-nien-4.jpg", ghi:"Chị em chụp chung", nguoi:[] },
       { f:"2026-01-18-tat-nien-5.jpg", ghi:"", nguoi:[] },
@@ -1918,7 +1944,9 @@ var ALBUM = [
     ] },
   { id:"mung-tho-70", ten:"Mừng thọ 70 ông bà Sách – Hiện", ngay:"9 tháng Giêng · 25/2/2026", sx:20260225, noi:"",
     mo:"Con cháu mừng thọ 70 tuổi ông Lê Hữu Sách và bà Vũ Thị Hiện.",
+    bia:"mung-tho-70-le.jpg",
     anh:[
+      { f:"mung-tho-70-le.jpg", ghi:"Ông bà trong lễ mừng thọ 70", nguoi:["sach","hien"] },
       { f:"mung-tho-70-nhay.jpg", v:"mung-tho-70-nhay.mp4", ghi:"Cả nhà cùng nhảy mừng ông bà", nguoi:[] }
     ] },
   { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"5/2026", sx:20260531, noi:"",
@@ -1931,11 +1959,31 @@ var ALBUM = [
       { f:"tay-bac-3.jpg", ghi:"", nguoi:[] },
       { f:"tay-bac-2.jpg", ghi:"", nguoi:[] }
     ] },
-  { id:"da-ngoai-2025", ten:"Dã ngoại", ngay:"9/6/2025", sx:20250609, noi:"White House Homestay",
-    mo:"Chuyến dã ngoại nghỉ ở homestay.",
+  { id:"soc-son-2026", ten:"Dã ngoại Sóc Sơn", ngay:"Hè 2026", sx:20260720, noi:"Sóc Sơn",
+    mo:"Cả nhà thuê biệt thự có bể bơi ở Sóc Sơn: tắm bể, nướng tôm, nâng ly, chơi bi-a.",
+    bia:"2026-he-soc-son-07.jpg",
+    anh:[
+      { f:"2026-he-soc-son-07.jpg", ghi:"Nâng ly chúc nhau", nguoi:[] },
+      { f:"2026-he-soc-son-01.jpg", ghi:"Chơi bóng dưới bể", nguoi:[] },
+      { f:"2026-he-soc-son-03.jpg", ghi:"Té nước", nguoi:[] },
+      { f:"2026-he-soc-son-05.jpg", ghi:"Cả nhà xuống bể", nguoi:[] },
+      { f:"2026-he-soc-son-02.jpg", ghi:"Bể bơi giữa rừng thông", nguoi:[] },
+      { f:"2026-he-soc-son-04.jpg", ghi:"Nướng tôm", nguoi:[] },
+      { f:"2026-he-soc-son-08.jpg", ghi:"", nguoi:[] },
+      { f:"2026-he-soc-son-06.jpg", ghi:"Biệt thự về đêm", nguoi:[] },
+      { f:"2026-he-soc-son-09.jpg", ghi:"Chơi bi-a", nguoi:[] },
+      { f:"2026-he-soc-son-10.jpg", ghi:"", nguoi:[] }
+    ] },
+  { id:"soc-son-2024", ten:"Dã ngoại Sóc Sơn", ngay:"Hè 2024", sx:20240701, noi:"White House Homestay, Sóc Sơn",
+    mo:"Chuyến dã ngoại nghỉ ở White House Homestay: tắm bể, tiệc nướng ngoài trời, nhảy múa đến khuya.",
     bia:"2025-06-09-da-ngoai-3.jpg",
     anh:[
       { f:"2025-06-09-da-ngoai-3.jpg", ghi:"Bữa tối ngoài trời", nguoi:[] },
+      { f:"2024-soc-son-ban-tiec.jpg", v:"2024-soc-son-ban-tiec.mp4", ghi:"Bàn tiệc dưới dây đèn", nguoi:[] },
+      { f:"2024-soc-son-nhay.jpg", v:"2024-soc-son-nhay.mp4", ghi:"Nhảy múa", nguoi:[] },
+      { f:"2024-soc-son-dem.jpg", v:"2024-soc-son-dem.mp4", ghi:"Đêm khuya vẫn vui", nguoi:[] },
+      { f:"2024-soc-son-be-boi-1.jpg", ghi:"Cháu nhỏ tập bơi", nguoi:[] },
+      { f:"2024-soc-son-be-boi-2.jpg", ghi:"Bể bơi homestay", nguoi:[] },
       { f:"2025-06-09-da-ngoai-1.jpg", ghi:"Lối vào homestay", nguoi:[] },
       { f:"2025-06-09-da-ngoai-2.jpg", ghi:"White House Homestay", nguoi:[] }
     ] }
@@ -1985,6 +2033,18 @@ function veAnh(){
   }).join("")+'</div>';
   noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
+/* ẢNH ĐẠI DIỆN của cả nhà — hiện to nhất ở trang chủ */
+var DAI_DIEN = { album:"tat-nien-2026", f:"2026-01-18-tat-nien-chung.jpg", ten:"Cả nhà mình, chung một khung hình", chu:"Tất niên 18/1/2026" };
+function veDaiDien(){
+  var o = $("#dai-dien"); if (!o) return;
+  var a = ALBUM.filter(function(x){ return x.id===DAI_DIEN.album; })[0];
+  if (!a){ o.style.display="none"; return; }
+  var i = 0; a.anh.forEach(function(h,k){ if (h.f===DAI_DIEN.f) i=k; });
+  var so = (a.anh[i].nguoi||[]).length;
+  o.style.display="";
+  o.innerHTML = '<button class="moi-to" id="dai-dien-mo" style="background-image:url(\''+nguonAnh(DAI_DIEN.f,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Chung một gốc</span><b>'+DAI_DIEN.ten+'</b><small>'+DAI_DIEN.chu+(so?' · '+so+' người đã gắn tên':'')+' · bấm để xem</small></span></button>';
+  $("#dai-dien-mo").onclick = function(){ moDen(a, i); };
+}
 function veAnhMoi(){
   var o = $("#anh-moi"); if (!o) return;
   if (!ALBUM.length){ o.style.display="none"; return; }
@@ -2032,7 +2092,7 @@ window.addEventListener("popstate", function(){
   if (t === "kn"){ var na = h[1] || null; if (na !== ALB_MO){ ALB_MO = na; veAnh(); } }
   sang(t, true);
 });
-function veHet(){ veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); }
+function veHet(){ veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); veDaiDien(); }
 
 function khoiDong(){
   lapDen();
