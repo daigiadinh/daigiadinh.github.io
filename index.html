@@ -504,9 +504,12 @@ details.vaive-hop .vaive{margin-top:10px}
 .moi-to b{display:block;font-family:'Lora',serif;font-size:22px;line-height:1.2}
 .moi-to small{opacity:.85;font-size:13px}
 #anh-moi.the,#dai-dien.the{padding:0;border:0;background:none;box-shadow:none}
-#dai-dien .moi-to{aspect-ratio:4/3;background-position:center 45%}
-@media(min-width:620px){#dai-dien .moi-to{aspect-ratio:16/9}}
-#dai-dien .moi-nhan{background:#fbf0d2}
+#dai-dien .dd{display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;background:#140d0a;box-shadow:var(--bong);color:#fbf0d2;text-align:left;font:inherit;cursor:pointer}
+#dai-dien .dd-anh{display:block;width:100%;aspect-ratio:2568/1213;background:#2a1d17 center/cover no-repeat}
+#dai-dien .dd-chu{display:block;padding:12px 16px 14px}
+#dai-dien .moi-nhan{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;background:#e9c977;color:#140d0a;border-radius:20px;padding:3px 10px;margin-bottom:6px}
+#dai-dien b{display:block;font-family:'Lora',serif;font-size:21px;line-height:1.25}
+#dai-dien small{opacity:.8;font-size:13px}
 /* chuyến đi */
 .album.chuyen .bia{background:linear-gradient(150deg,#1f5f7a,#2b8aa8 60%,#7cc4c9);display:grid;place-items:center;font-size:40px}
 .album.chuyen b{color:#1f5f7a}
@@ -2034,7 +2037,7 @@ function veAnh(){
   noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
 /* ẢNH ĐẠI DIỆN của cả nhà — hiện to nhất ở trang chủ */
-var DAI_DIEN = { album:"tat-nien-2026", f:"2026-01-18-tat-nien-chung.jpg", ten:"Cả nhà mình, chung một khung hình", chu:"Tất niên 18/1/2026" };
+var DAI_DIEN = { album:"tat-nien-2026", f:"2026-01-18-tat-nien-chung.jpg", bia:"2026-01-18-tat-nien-chung-bia.jpg", ten:"Cả nhà mình, chung một khung hình", chu:"Tất niên 18/1/2026" };
 function veDaiDien(){
   var o = $("#dai-dien"); if (!o) return;
   var a = ALBUM.filter(function(x){ return x.id===DAI_DIEN.album; })[0];
@@ -2042,7 +2045,7 @@ function veDaiDien(){
   var i = 0; a.anh.forEach(function(h,k){ if (h.f===DAI_DIEN.f) i=k; });
   var so = (a.anh[i].nguoi||[]).length;
   o.style.display="";
-  o.innerHTML = '<button class="moi-to" id="dai-dien-mo" style="background-image:url(\''+nguonAnh(DAI_DIEN.f,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Chung một gốc</span><b>'+DAI_DIEN.ten+'</b><small>'+DAI_DIEN.chu+(so?' · '+so+' người đã gắn tên':'')+' · bấm để xem</small></span></button>';
+  o.innerHTML = '<button class="dd" id="dai-dien-mo"><span class="dd-anh" style="background-image:url(\''+nguonAnh(DAI_DIEN.bia,true)+'\')"></span><span class="dd-chu"><span class="moi-nhan">Chung một gốc</span><b>'+DAI_DIEN.ten+'</b><small>'+DAI_DIEN.chu+(so?' · '+so+' người đã gắn tên':'')+' · bấm để xem ai là ai</small></span></button>';
   $("#dai-dien-mo").onclick = function(){ moDen(a, i); };
 }
 function veAnhMoi(){
