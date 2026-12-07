@@ -547,6 +547,8 @@ details.goi-y .cau-hoi{margin-top:8px}
 .gap-sao{text-align:center;animation:len .4s ease}
 .gap-sao .nho2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e9c977;opacity:.85}
 .gap-sao h2{font-size:30px;margin:4px 0 2px;color:#fbf0d2}
+.gap-sao .mat-sao{width:112px;height:112px;margin:6px auto 10px;border-radius:50%;background:#2a1d17 center 30%/cover no-repeat;border:3px solid #e9c977;box-shadow:0 0 0 6px rgba(233,201,119,.15),0 0 34px rgba(233,201,119,.55);animation:hienMat .9s ease both}
+@keyframes hienMat{from{opacity:0;transform:scale(.4);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .gap-sao .mo2{opacity:.75;font-size:14px;margin-bottom:14px}
 .gap-sao .khong{display:block;margin:12px auto 0;border:0;background:none;color:#cdbb9a;font-size:13px;text-decoration:underline}
 
@@ -1172,8 +1174,8 @@ var CHUYEN_DI = [
       { f:"2026-06-sam-son-10.jpg", ghi:"Cả nhà xuống biển" },
       { f:"2026-06-sam-son-11.jpg", ghi:"" },
       { f:"2026-06-sam-son-06.jpg", ghi:"Hoàng hôn trên biển" },
-      { f:"2026-06-sam-son-07.jpg", ghi:"" },
-      { f:"2026-06-sam-son-09.jpg", ghi:"" },
+      { f:"2026-06-sam-son-07.jpg", ghi:"Chị em trên biển lúc hoàng hôn", nguoi:["lanD","vananh","oanh","dthai","lanT","phuong"] },
+      { f:"2026-06-sam-son-09.jpg", ghi:"", nguoi:["oanh","thuy","dthai","hai"] },
       { f:"2026-06-sam-son-sang-2.jpg", ghi:"Tắm biển lúc bình minh" },
       { f:"2026-06-sam-son-sang-1.jpg", ghi:"Sáng sớm ngâm mình dưới biển" },
       { f:"2026-06-sam-son-01.jpg", ghi:"Các cháu sẵn sàng lên đường" },
@@ -1187,7 +1189,7 @@ var CHUYEN_DI = [
       { f:"2026-06-sam-son-15.jpg", ghi:"Sinh nhật trong chuyến đi" },
       { f:"2026-06-sam-son-nhay.jpg", v:"2026-06-sam-son-nhay.mp4", ghi:"Nhảy tập thể" },
       { f:"2026-06-sam-son-dem.jpg", v:"2026-06-sam-son-dem.mp4", ghi:"Đêm Sầm Sơn" },
-      { f:"2026-06-sam-son-13.jpg", ghi:"Dạo chơi buổi tối" },
+      { f:"2026-06-sam-son-13.jpg", ghi:"Dạo chơi buổi tối", nguoi:["thanhS"] },
       { f:"2026-06-sam-son-12.jpg", ghi:"" },
       { f:"2026-06-sam-son-14.jpg", ghi:"" },
       { f:"2026-06-sam-son-04.jpg", ghi:"Chiều trên biển" }
@@ -1603,7 +1605,7 @@ function timTheoNgay(){
 function hienSao(id){
   var x = P[id];
   veBauTroi($("#cay-vao"), id, true);
-  $("#buoc").innerHTML = '<div class="gap-sao"><div class="nho2">Đây là vì sao của bạn</div><h2>'+x.n+'</h2><div class="mo2">'+nhanNguoi(id)+' · đời '+doi(id)+'</div>'
+  $("#buoc").innerHTML = '<div class="gap-sao"><div class="nho2">Đây là vì sao của bạn</div>'+(CHAN_DUNG[id]?'<div class="mat-sao" style="background-image:url(\''+THU_MUC_ANH+CHAN_DUNG[id]+'\')"></div>':'')+'<h2>'+x.n+'</h2><div class="mo2">'+nhanNguoi(id)+' · đời '+doi(id)+'</div>'
     + '<button class="nut-vao" id="vs-vao"><span class="sao4">✦</span> Đúng rồi, vào nhà</button>'
     + '<button class="khong" id="vs-lai">Không phải tôi</button></div>';
   $("#vs-vao").onclick = function(){ vaoNha(id); };
@@ -1881,7 +1883,7 @@ function sang(t, khongGhi){
    ========================================================== */
 var THU_MUC_ANH = "anh/";
 var CHAN_DUNG = {
-  // "hung": "cd/hung.jpg",
+  anh:"cd/anh.jpg", bach:"cd/bach.jpg", bang:"cd/bang.jpg", binh:"cd/binh.jpg", diep:"cd/diep.jpg", dthai:"cd/dthai.jpg", dtloan:"cd/dtloan.jpg", du:"cd/du.jpg", duong:"cd/duong.jpg", duyen:"cd/duyen.jpg", hai:"cd/hai.jpg", hien:"cd/hien.jpg", hoa:"cd/hoa.jpg", hung:"cd/hung.jpg", hung2:"cd/hung2.jpg", khoi:"cd/khoi.jpg", lanD:"cd/lanD.jpg", lanT:"cd/lanT.jpg", loan:"cd/loan.jpg", mngoc:"cd/mngoc.jpg", my:"cd/my.jpg", nam:"cd/nam.jpg", nhung:"cd/nhung.jpg", nlinh:"cd/nlinh.jpg", oanh:"cd/oanh.jpg", phong:"cd/phong.jpg", phongT:"cd/phongT.jpg", phuc:"cd/phuc.jpg", phuong:"cd/phuong.jpg", sach:"cd/sach.jpg", sich:"cd/sich.jpg", thanhS:"cd/thanhS.jpg", thuy:"cd/thuy.jpg", trung:"cd/trung.jpg", tuananhV:"cd/tuananhV.jpg", vananh:"cd/vananh.jpg"
 };
 var ALBUM = [
   // { id, ten, ngay, sx (yyyymmdd để xếp thứ tự), noi, mo, bia, anh:[ { f:"ảnh.jpg", v:"video.mp4" (nếu là video, f là ảnh bìa), ghi, nguoi:[id] } ] }
@@ -1897,7 +1899,7 @@ var ALBUM = [
       { f:"2026-12-04-tiec-cuoi-3.jpg", ghi:"Các ông, các bác ngồi mâm cỗ cưới", nguoi:[] },
       { f:"2026-12-03-lien-hoan-2.jpg", ghi:"Tối 3/12 · chị em cười vui bên mâm tiệc", nguoi:[] },
       { f:"2026-12-03-lien-hoan-1.jpg", ghi:"Tối 3/12 · văn nghệ trên sân khấu", nguoi:[] },
-      { f:"2026-12-03-anh-doi.jpg", ghi:"Tối 3/12 · con gái và bố", nguoi:[] }
+      { f:"2026-12-03-anh-doi.jpg", ghi:"Tối 3/12 · Nhung và bố, ông Sách", nguoi:["nhung","sach"] }
     ] },
   { id:"lien-hoan-2-9", ten:"Liên hoan 2/9 · Sinh nhật Trang, Mixue và chị Vân Anh", ngay:"1/9/2026", sx:20260901, noi:"",
     mo:"Cả nhà liên hoan dịp Quốc khánh, ăn tối 1/9, kết hợp mừng sinh nhật chung cho ba người: Trang (2/9), cháu Phong – Mixue (31/8) và chị Vân Anh (31/8). Có bánh kem, làm lươn, nướng ngô, hát karaoke, đốt pháo hoa.",
@@ -1922,7 +1924,7 @@ var ALBUM = [
     mo:"Sinh nhật tuổi 45 của chị Thủy (con bà Bách).",
     anh:[
       { f:"2026-03-sinh-nhat-thuy-3.jpg", ghi:"Chị Thủy bên bánh sinh nhật", nguoi:["thuy"] },
-      { f:"2026-03-sinh-nhat-thuy-1.jpg", ghi:"Thổi nến cùng các cháu", nguoi:["thuy"] },
+      { f:"2026-03-sinh-nhat-thuy-1.jpg", ghi:"Thổi nến cùng các cháu", nguoi:["thuy","anh","mngoc","nlinh"] },
       { f:"2026-03-sinh-nhat-thuy-2.jpg", ghi:"Bánh 45 tuổi", nguoi:["thuy"] }
     ] },
   { id:"tat-nien-2026", ten:"Tất niên gia đình", ngay:"18/1/2026", sx:20260118, noi:"",
@@ -1938,7 +1940,7 @@ var ALBUM = [
       { f:"2026-01-18-tat-nien-1.jpg", ghi:"Tất niên gia đình", nguoi:[] },
       { f:"2026-01-18-tat-nien-4.jpg", ghi:"Chị em chụp chung", nguoi:[] },
       { f:"2026-01-18-tat-nien-5.jpg", ghi:"", nguoi:[] },
-      { f:"2026-01-18-tat-nien-2.jpg", ghi:"", nguoi:[] },
+      { f:"2026-01-18-tat-nien-2.jpg", ghi:"Chị em tất niên", nguoi:["dtloan","lanT","dthai"] },
       { f:"2026-01-18-tat-nien-3.jpg", ghi:"", nguoi:[] },
       { f:"2026-01-18-tat-nien-6.jpg", ghi:"", nguoi:[] },
       { f:"mung-tho-70-1.jpg", ghi:"Anh Bình trong buổi tất niên", nguoi:["binh"] }
@@ -1962,16 +1964,16 @@ var ALBUM = [
     ] },
   { id:"soc-son-2026", ten:"Dã ngoại Sóc Sơn", ngay:"Hè 2026", sx:20260720, noi:"Sóc Sơn",
     mo:"Cả nhà thuê biệt thự có bể bơi ở Sóc Sơn: tắm bể, nướng tôm, nâng ly, chơi bi-a.",
-    bia:"2026-he-soc-son-07.jpg",
+    bia:"2026-he-soc-son-06.jpg",
     anh:[
-      { f:"2026-he-soc-son-07.jpg", ghi:"Nâng ly chúc nhau", nguoi:[] },
+      { f:"2026-he-soc-son-06.jpg", ghi:"Nâng ly chúc nhau", nguoi:[] },
       { f:"2026-he-soc-son-01.jpg", ghi:"Chơi bóng dưới bể", nguoi:[] },
       { f:"2026-he-soc-son-03.jpg", ghi:"Té nước", nguoi:[] },
       { f:"2026-he-soc-son-05.jpg", ghi:"Cả nhà xuống bể", nguoi:[] },
       { f:"2026-he-soc-son-02.jpg", ghi:"Bể bơi giữa rừng thông", nguoi:[] },
       { f:"2026-he-soc-son-04.jpg", ghi:"Nướng tôm", nguoi:[] },
-      { f:"2026-he-soc-son-08.jpg", ghi:"", nguoi:[] },
-      { f:"2026-he-soc-son-06.jpg", ghi:"Biệt thự về đêm", nguoi:[] },
+      { f:"2026-he-soc-son-07.jpg", ghi:"Mixue ngồi chơi", nguoi:["phong"] },
+      { f:"2026-he-soc-son-08.jpg", ghi:"Biệt thự về đêm", nguoi:[] },
       { f:"2026-he-soc-son-09.jpg", ghi:"Chơi bi-a", nguoi:[] },
       { f:"2026-he-soc-son-10.jpg", ghi:"", nguoi:[] }
     ] },
