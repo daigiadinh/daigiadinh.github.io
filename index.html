@@ -833,6 +833,7 @@ var D = [
  {id:"qtrang", ns:"2/9", nam:2003, n:"Vũ Quỳnh Trang", s:"Trang", g:"f", p:"hong", o:2},
  {id:"tuanson", ns:"12/9", n:"Vũ Tuấn Sơn", s:"Tuấn Sơn", g:"m", p:"hong", o:3},
  {id:"manh", n:"Nguyễn Tuấn Mạnh", s:"Mạnh", g:"m", p:"nhung", o:1},
+ {id:"vu", n:"Vũ (chưa rõ tên đệm)", s:"Vũ", g:"m", p:"nhung", o:2, ghi:"Con chị Nhung và anh Minh."},
  {id:"phuc", ns:"25/1", nam:2021, n:"Lê Hữu Nguyên Phúc", s:"Phúc", g:"m", p:"hung", o:1},
  {id:"phong", ns:"31/8", nam:2023, n:"Lê Hữu Nguyên Phong", s:"Phong", g:"m", p:"hung", o:2},
  {id:"vy", n:"Trần Kiều Vy", s:"Vy", g:"f", p:"duong", o:1},
@@ -851,7 +852,7 @@ var SAM_SON = [
  ["Nhà anh Bình", ["binh","vananh","thu","nguyen"]],
  ["Nhà ông Sách", ["sach","hien","hung","my","phuc","phong"]],
  ["Nhà Hồng Tiến", ["tien","hong","qtrang"]],
- ["Nhà Minh Nhung", ["minh","nhung","manh"]],
+ ["Nhà Minh Nhung", ["minh","nhung","manh","vu"]],
  ["Nhà anh Duyên", ["duyen","thuy","lanD","tuananh","anh"]],
  ["Nhà bà Loan", ["loan","duong","oanh","vy","phongT"]],
  ["Nhà Dương Béo", ["dbeo","hai","banh","dianh","tanh"]],
@@ -1884,7 +1885,7 @@ function sang(t, khongGhi){
    ========================================================== */
 var THU_MUC_ANH = "anh/";
 var CHAN_DUNG = {
-  anh:"cd/anh.jpg", bach:"cd/bach.jpg", bang:"cd/bang.jpg", binh:"cd/binh.jpg", diep:"cd/diep.jpg", dthai:"cd/dthai.jpg", dtloan:"cd/dtloan.jpg", du:"cd/du.jpg", duong:"cd/duong.jpg", duyen:"cd/duyen.jpg", hai:"cd/hai.jpg", hien:"cd/hien.jpg", hoa:"cd/hoa.jpg", hung:"cd/hung.jpg", hung2:"cd/hung2.jpg", khoi:"cd/khoi.jpg", lanD:"cd/lanD.jpg", lanT:"cd/lanT.jpg", loan:"cd/loan.jpg", mngoc:"cd/mngoc.jpg", my:"cd/my.jpg", nam:"cd/nam.jpg", nhung:"cd/nhung.jpg", nlinh:"cd/nlinh.jpg", oanh:"cd/oanh.jpg", phong:"cd/phong.jpg", phongT:"cd/phongT.jpg", phuc:"cd/phuc.jpg", phuong:"cd/phuong.jpg", sach:"cd/sach.jpg", sich:"cd/sich.jpg", thanhS:"cd/thanhS.jpg", thuy:"cd/thuy.jpg", trung:"cd/trung.jpg", tuananhV:"cd/tuananhV.jpg", tuanson:"cd/tuanson.jpg", qtrang:"cd/qtrang.jpg", vananh:"cd/vananh.jpg"
+  anh:"cd/anh.jpg", bach:"cd/bach.jpg", bang:"cd/bang.jpg", binh:"cd/binh.jpg", diep:"cd/diep.jpg", dthai:"cd/dthai.jpg", dtloan:"cd/dtloan.jpg", du:"cd/du.jpg", duong:"cd/duong.jpg", duyen:"cd/duyen.jpg", hai:"cd/hai.jpg", hien:"cd/hien.jpg", hoa:"cd/hoa.jpg", hung:"cd/hung.jpg", hung2:"cd/hung2.jpg", khoi:"cd/khoi.jpg", lanD:"cd/lanD.jpg", lanT:"cd/lanT.jpg", loan:"cd/loan.jpg", mngoc:"cd/mngoc.jpg", my:"cd/my.jpg", nam:"cd/nam.jpg", nhung:"cd/nhung.jpg", nlinh:"cd/nlinh.jpg", oanh:"cd/oanh.jpg", phong:"cd/phong.jpg", phongT:"cd/phongT.jpg", phuc:"cd/phuc.jpg", phuong:"cd/phuong.jpg", sach:"cd/sach.jpg", sich:"cd/sich.jpg", thanhS:"cd/thanhS.jpg", thuy:"cd/thuy.jpg", trung:"cd/trung.jpg", tuananhV:"cd/tuananhV.jpg", tuanson:"cd/tuanson.jpg", qtrang:"cd/qtrang.jpg", minh:"cd/minh.jpg", manh:"cd/manh.jpg", vu:"cd/vu.jpg", vananh:"cd/vananh.jpg"
 };
 var ALBUM = [
   // { id, ten, ngay, sx (yyyymmdd để xếp thứ tự), noi, mo, bia, anh:[ { f:"ảnh.jpg", v:"video.mp4" (nếu là video, f là ảnh bìa), ghi, nguoi:[id] } ] }
@@ -1951,6 +1952,8 @@ var ALBUM = [
     bia:"mung-tho-70-le.jpg",
     anh:[
       { f:"mung-tho-70-le.jpg", ghi:"Ông bà trong lễ mừng thọ 70", nguoi:["sach","hien"] },
+      { f:"mung-tho-70-nha-nhung.jpg", ghi:"Ông bà cùng nhà con gái Nhung", nguoi:["sach","hien","manh","nhung","minh","vu"] },
+      { f:"mung-tho-70-chi-em.jpg", ghi:"Hai chị em bà Bách và ông Sách", nguoi:["bach","sach"] },
       { f:"mung-tho-70-nhay.jpg", v:"mung-tho-70-nhay.mp4", ghi:"Cả nhà cùng nhảy mừng ông bà", nguoi:[] }
     ] },
   { id:"tay-bac", ten:"Đi Tây Bắc", ngay:"5/2026", sx:20260531, noi:"",
