@@ -554,6 +554,13 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 /* video */
 .luoi-anh button.vd{position:relative}
+.luoi-anh button.vd.khoa::after{content:"🔒";padding-left:0;font-size:15px}
+#den-khoa{position:absolute;inset:0;margin:auto;width:min(300px,86%);height:fit-content;background:rgba(20,13,10,.88);border:1px solid rgba(233,201,119,.5);border-radius:18px;padding:20px 18px;text-align:center;color:#fbf0d2;display:none;z-index:3}
+#den-khoa b{display:block;font-family:Lora,serif;font-size:19px;margin:4px 0 4px}
+#den-khoa small{display:block;opacity:.75;font-size:13px;margin-bottom:12px}
+#den-khoa input{width:140px;font-size:22px;letter-spacing:6px;text-align:center;padding:8px;border-radius:12px;border:1px solid #e9c977;background:#2a1d17;color:#fbf0d2}
+#den-khoa button{display:block;margin:12px auto 0;background:#e9c977;color:#140d0a;border:0;border-radius:22px;padding:9px 26px;font:inherit;font-weight:700;cursor:pointer}
+#den-khoa .loi{color:#ff9b8a;font-size:13px;min-height:18px;margin-top:8px}
 .luoi-anh button.vd::after{content:"▶";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(20,13,10,.6);color:#fff;font-size:14px;display:grid;place-items:center;padding-left:3px;box-sizing:border-box}
 #den video{max-width:100%;max-height:100%;display:none;background:#000}
 
@@ -703,7 +710,7 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 <footer>Nhà mình · Chung một gốc · cập nhật 06/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
-<div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
+<div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><form id="den-khoa" autocomplete="off"><div style="font-size:28px">🔒</div><b>Video riêng tư</b><small>Nhập mã để xem</small><input id="den-ma" type="password" inputmode="numeric" maxlength="8" aria-label="Mã xem video"><button type="submit">Mở video</button><div class="loi" id="den-loi"></div></form><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
 <div id="hoso"><div class="hop" id="hoso-hop"></div></div>
 
 <script>
@@ -1988,8 +1995,8 @@ var ALBUM = [
       { f:"2025-06-09-da-ngoai-3.jpg", ghi:"Bữa tối ngoài trời", nguoi:[] },
       { f:"2024-soc-son-ban-tiec.jpg", v:"2024-soc-son-ban-tiec.mp4", ghi:"Bàn tiệc dưới dây đèn", nguoi:[] },
       { f:"2024-soc-son-nhay.jpg", v:"2024-soc-son-nhay.mp4", ghi:"Nhảy múa", nguoi:[] },
-      { f:"2024-soc-son-dem.jpg", v:"2024-soc-son-dem.mp4", ghi:"Đêm khuya vẫn vui", nguoi:[] },
-      { f:"2024-soc-son-cuoi.jpg", v:"2024-soc-son-cuoi.mp4", ghi:"Chị em cười nghiêng ngả", nguoi:[] },
+      { f:"2024-soc-son-dem.jpg", v:"2024-soc-son-dem.mp4", khoa:1, ghi:"Đêm khuya vẫn vui", nguoi:[] },
+      { f:"2024-soc-son-cuoi.jpg", v:"2024-soc-son-cuoi.mp4", khoa:1, ghi:"Chị em cười nghiêng ngả", nguoi:[] },
       { f:"2024-soc-son-be-boi-1.jpg", ghi:"Cháu nhỏ tập bơi", nguoi:[] },
       { f:"2024-soc-son-be-boi-2.jpg", ghi:"Bể bơi homestay", nguoi:[] },
       { f:"2025-06-09-da-ngoai-1.jpg", ghi:"Lối vào homestay", nguoi:[] },
@@ -2012,7 +2019,7 @@ function veAnh(){
       var so = 0; cd.ds.forEach(function(n){ so += n[1].length; });
       noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="sk-dau" style="margin-top:6px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div><h2>🌊 '+cd.ten+'</h2><div class="chips"><span>📅 '+cd.ngay+'</span><span>📍 '+cd.noi+'</span><span>⏱ '+cd.dai+'</span></div></div>'
         + '<div class="sk-so" style="grid-template-columns:repeat(2,1fr)"><div><b>'+cd.ds.length+'</b><span>Gia đình</span></div><div><b>'+so+'</b><span>Người đi</span></div></div>'
-        + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
+        + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd'+(h.khoa?' khoa':'')+'"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
         + '<div class="luoi sk">'+veSS(cd.ds)+'</div>';
       $("#ve-album").onclick = veDsAlbum;
       var la = noi.querySelector(".luoi-anh"); if (la) la.onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(cd, +b.dataset.i); };
@@ -2020,7 +2027,7 @@ function veAnh(){
     }
     var a = ALBUM.filter(function(x){ return x.id===ALB_MO; })[0];
     if (a){
-      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd'+(h.khoa?' khoa':'')+'"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
       $("#ve-album").onclick = veDsAlbum;
       noi.querySelector(".luoi-anh").onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(a, +b.dataset.i); };
       return;
@@ -2065,10 +2072,34 @@ function veDsAlbum(){ if (/^#kn\//.test(location.hash)) history.back(); else { A
 function moDen(a, i){ DEN = {a:a, i:i}; veDen(); $("#den").classList.add("on"); document.body.style.overflow="hidden"; history.pushState({lop:"den"}, "", location.hash || "#chu"); }
 function dongLop(){ if (history.state && history.state.lop) history.back(); else { dongDen(); $("#hoso").classList.remove("on"); } }
 function dongDen(){ try{ $("#den-video").pause(); }catch(e){} $("#den").classList.remove("on"); document.body.style.overflow=""; }
+/* VIDEO RIÊNG TƯ — file đã mã hóa AES-GCM, khóa sinh từ mã bằng PBKDF2 */
+var KHOA_URL = {};
+async function moVideoKhoa(h, ma, im_lang){
+  var loi = $("#den-loi");
+  try{
+    if (!im_lang) loi.textContent = "Đang mở…";
+    var buf = new Uint8Array(await (await fetch(THU_MUC_ANH + "video/" + h.v)).arrayBuffer());
+    var goc = await crypto.subtle.importKey("raw", new TextEncoder().encode(ma), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:buf.slice(0,16), iterations:400000, hash:"SHA-256"}, goc, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var mo = await crypto.subtle.decrypt({name:"AES-GCM", iv:buf.slice(16,28)}, key, buf.slice(28));
+    KHOA_URL[h.v] = URL.createObjectURL(new Blob([mo], {type:"video/mp4"}));
+    luu("nhaminh_ma_vd", ma);
+    if (DEN.a.anh[DEN.i] === h){ veDen(); try{ $("#den-video").play(); }catch(e){} }
+  }catch(e){
+    if (im_lang){ try{ localStorage.removeItem("nhaminh_ma_vd"); }catch(x){} loi.textContent = ""; }
+    else loi.textContent = "Mã chưa đúng, thử lại nhé.";
+  }
+}
 function veDen(){
   var a = DEN.a, h = a.anh[DEN.i], vi = $("#den-video"), im = $("#den-anh");
   vi.pause();
-  if (h.v){ im.style.display = "none"; vi.style.display = "block"; vi.poster = nguonAnh(h.f, true); vi.src = THU_MUC_ANH + "video/" + h.v; }
+  $("#den-khoa").style.display = "none";
+  if (h.v && h.khoa && !KHOA_URL[h.v]){
+    vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; im.src = nguonAnh(h.f, true);
+    $("#den-khoa").style.display = "block"; $("#den-loi").textContent = ""; $("#den-ma").value = "";
+    var maCu = doc("nhaminh_ma_vd"); if (maCu) moVideoKhoa(h, maCu, true);
+  }
+  else if (h.v){ im.style.display = "none"; vi.style.display = "block"; vi.poster = h.khoa ? "" : nguonAnh(h.f, true); vi.src = h.khoa ? KHOA_URL[h.v] : THU_MUC_ANH + "video/" + h.v; }
   else { vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; im.src = nguonAnh(h.f, true); }
   var c = '<div class="dem">'+a.ten+' · '+(DEN.i+1)+'/'+a.anh.length+'</div>';
   if (h.ghi) c += '<div class="ghi-anh">'+h.ghi+'</div>';
@@ -2085,6 +2116,7 @@ function veDen(){
 }
 function lapDen(){
   $("#den-dong").onclick = dongLop;
+  $("#den-khoa").onsubmit = function(e){ e.preventDefault(); var ma = $("#den-ma").value.trim(); if (ma) moVideoKhoa(DEN.a.anh[DEN.i], ma, false); };
   $("#den-truoc").onclick = function(){ if (DEN.i>0){ DEN.i--; veDen(); } };
   $("#den-sau").onclick = function(){ if (DEN.i<DEN.a.anh.length-1){ DEN.i++; veDen(); } };
   $("#den-chu").onclick = function(e){ var b=e.target.closest("button[data-id]"); if (b){ dongDen(); history.replaceState({}, "", location.hash); moHoSo(b.dataset.id); } };
