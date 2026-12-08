@@ -484,7 +484,28 @@ footer{color:var(--mo)}
 
 /* ===== 4 TAB CHIA ĐỀU ===== */
 nav.tab{overflow:visible;justify-content:center;gap:4px;padding:8px 10px 10px}
-nav.tab button{flex:1 1 0;max-width:150px;padding:9px 4px;font-size:14px;text-align:center}
+nav.tab button{flex:1 1 0;max-width:150px;padding:9px 4px;font-size:14px;text-align:center;position:relative}
+nav.tab button::before{margin-right:5px}
+nav.tab button[data-t=chu]::before{content:"🏠"}
+nav.tab button[data-t=gp]::before{content:"🌳"}
+nav.tab button[data-t=goi]::before{content:"💬"}
+nav.tab button[data-t=kn]::before{content:"📷"}
+nav.tab button.cham::after{content:"";position:absolute;top:5px;right:calc(50% - 26px);width:8px;height:8px;border-radius:50%;background:#e5533d;box-shadow:0 0 0 2px #140d0a}
+/* Điện thoại: thanh tab cố định ở đáy màn hình, kiểu ứng dụng */
+@media(max-width:699px){
+  nav.tab{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(233,201,119,.28);border-bottom:0;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  nav.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:6px 2px 5px;border-radius:14px}
+  nav.tab button::before{font-size:21px;line-height:1;margin:0}
+  nav.tab button.cham::after{top:3px;right:calc(50% - 18px)}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+/* Khám phá tiếp — cuối trang Nhà mình */
+.kham-pha{display:grid;gap:10px;margin-top:6px}
+.kham-pha button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--vien,#ece2d4);background:var(--trang);border-radius:18px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer}
+.kham-pha .bt{font-size:30px;line-height:1}
+.kham-pha b{display:block;font-family:Lora,serif;font-size:17px;color:var(--muc)}
+.kham-pha small{display:block;color:var(--mo);font-size:13px;margin-top:2px}
+.kham-pha .mui{margin-left:auto;font-size:20px;color:var(--mo)}
 /* gạt xem */
 .gat{display:flex;background:var(--nen2);border-radius:30px;padding:4px;margin:4px 0 14px;max-width:320px}
 .gat button{flex:1;border:0;background:none;border-radius:30px;padding:8px 10px;font-weight:700;font-size:13.5px;color:var(--mo)}
@@ -641,6 +662,8 @@ details.goi-y .cau-hoi{margin-top:8px}
   <div class="the" id="sap-toi"></div>
   <div class="the" id="tuong-nho"></div>
   <div class="so" id="so" style="margin-top:0"></div>
+  <h2 class="tieu" style="margin-top:18px">Xem tiếp</h2>
+  <div class="kham-pha" id="kham-pha"></div>
 </section>
 
 <!-- GIA PHẢ -->
@@ -650,7 +673,7 @@ details.goi-y .cau-hoi{margin-top:8px}
   <details class="the vaive-hop"><summary>Vai vế trong nhà mình</summary>
     <ul class="vaive">
       <li>Cụ kị lấy hai bà: <b>bên bố ông Đắc là anh</b>, bên bố ông Mậu là em. Ông Đắc và ông Mậu là anh em con chú con bác.</li>
-      <li>Con ông Đắc: <b>ông Sích (trưởng)</b> → bà Bách → ông Sách. Ông Sích là con cụ Dương Thị Nhạc (vợ cả); ba anh Địch, Lục, Sước mất khi 2–3 tuổi, nên ông Sích sinh sau bà Bách, ông Sách mà vẫn là trưởng. Bà Bách, ông Sách là con cụ Nguyễn Thị Phương.</li>
+      <li>Con ông Đắc: <b>ông Sích (trưởng)</b> → bà Bách → cô Bộ (mất khi còn trẻ) → ông Sách. Ông Sích là con cụ Dương Thị Nhạc (vợ cả); ba anh Địch, Lục, Sước mất khi 2–3 tuổi, nên ông Sích sinh sau bà Bách, ông Sách mà vẫn là trưởng. Bà Bách, cô Bộ, ông Sách là con cụ Nguyễn Thị Phương.</li>
       <li>Con bố ông Mậu và cụ Phạm Thị Dù: bà Hạt Sắc → ông Mậu → bà Cầu → ông Tỵ.</li>
       <li>Con ông Tỵ và bà Nguyễn Thị Môn: cô Sinh → chú Khánh → chú Thành → chú Đoàn → chú Đức → cô Huyền → cô Hạnh → chú Hậu.</li>
     </ul>
@@ -708,7 +731,7 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 </main>
 
-<footer>Nhà mình · Chung một gốc · cập nhật 06/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
+<footer>Nhà mình · Chung một gốc · cập nhật 08/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
 <div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><form id="den-khoa" autocomplete="off"><div style="font-size:28px">🔒</div><b>Video riêng tư</b><small>Nhập mã để xem</small><input id="den-ma" type="password" inputmode="numeric" maxlength="8" aria-label="Mã xem video"><button type="submit">Mở video</button><div class="loi" id="den-loi"></div></form><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
 <div id="hoso"><div class="hop" id="hoso-hop"></div></div>
@@ -739,7 +762,7 @@ var D = [
  // Đời 3
  {id:"dac", gio:"26/2", mat:1, n:"Lê Hữu Đắc", s:"Đắc", g:"m", p:"bodac", o:1},
  {id:"cuA", gio:"6/10", mat:1, n:"Dương Thị Nhạc", s:"Nhạc", g:"f", sp:"dac", ghi:"Vợ lấy trước. Sinh Địch, Lục, Sước (đều mất khi 2–3 tuổi), rồi đến ông Sích."},
- {id:"cuB", gio:"12/9", mat:1, n:"Nguyễn Thị Phương", s:"Phương", g:"f", sp:"dac", pc:"ngmn", pm:"tam", o:1, ghi:"Sinh bà Bách, ông Sách. Con cụ Nguyễn Mạnh Nguyên và cụ Lê Thị Tam."},
+ {id:"cuB", gio:"12/9", mat:1, n:"Nguyễn Thị Phương", s:"Phương", g:"f", sp:"dac", pc:"ngmn", pm:"tam", o:1, ghi:"Sinh bà Bách, cô Bộ, ông Sách. Con cụ Nguyễn Mạnh Nguyên và cụ Lê Thị Tam."},
  {id:"mau", mat:1, n:"Lê Hữu Mậu", s:"Mậu", g:"m", p:"bomau", o:2, me:"cuC"},
  {id:"bamau", mat:1, n:"Nguyễn Thị Đản", s:"Đản", g:"f", sp:"mau"},
  {id:"ty", mat:1, n:"Lê Hữu Tỵ", s:"Tỵ", g:"m", p:"bomau", o:4, me:"cuC"},
@@ -762,6 +785,7 @@ var D = [
  {id:"thanhS", n:"Nguyễn Thị Thanh", s:"Thanh", g:"f", sp:"sich"},
  {id:"bach", n:"Lê Thị Bách", s:"Bách", g:"f", p:"dac", o:2, me:"cuB"},
  {id:"thuan", mat:1, gio:"1/10", n:"Đỗ Văn Thuận", s:"Thuận", g:"m", sp:"bach"},
+ {id:"bo", gio:"7/7", mat:1, n:"Bộ", s:"Bộ", g:"f", p:"dac", o:2.5, me:"cuB", ghi:"Trong nhà vẫn quen gọi là cô Bộ. Con cụ Nguyễn Thị Phương, em bà Bách, chị ông Sách. Mất khi còn trẻ. Tên đầy đủ chưa rõ."},
  {id:"sach", nam:1956, n:"Lê Hữu Sách", s:"Sách", g:"m", p:"dac", o:3, me:"cuB"},
  {id:"hien", nam:1956, n:"Vũ Thị Hiện", s:"Hiện", g:"f", sp:"sach"},
  {id:"loan", n:"Lê Thị Loan", s:"Loan", g:"f", p:"mau", o:1},
@@ -1883,7 +1907,9 @@ function sang(t, khongGhi){
   if (!khongGhi && location.hash.slice(1).split("/")[0] !== t) history.pushState({}, "", "#" + t);
   document.querySelectorAll("nav.tab button").forEach(function(b){ b.classList.toggle("on", b.dataset.t===t); });
   document.querySelectorAll("section.trang").forEach(function(s){ s.classList.toggle("on", s.id===t); });
-  window.scrollTo({top: document.querySelector("nav.tab").offsetTop, behavior:"smooth"});
+  if (t==="kn"){ luu("nhaminh_xem_kn","1"); var bk=document.querySelector('nav.tab button[data-t=kn]'); if (bk) bk.classList.remove("cham"); }
+  var nav = document.querySelector("nav.tab"), coDinh = getComputedStyle(nav).position === "fixed";
+  window.scrollTo({top: coDinh ? Math.max(0, document.querySelector("main").offsetTop - 6) : nav.offsetTop, behavior:"smooth"});
 }
 /* ==========================================================
    ẢNH — dữ liệu. Ảnh nằm trong thư mục anh/ cạnh file này.
@@ -2132,7 +2158,18 @@ window.addEventListener("popstate", function(){
   if (t === "kn"){ var na = h[1] || null; if (na !== ALB_MO){ ALB_MO = na; veAnh(); } }
   sang(t, true);
 });
-function veHet(){ veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); veDaiDien(); }
+function veKhamPha(){
+  var o = $("#kham-pha"); if (!o) return;
+  var nA = ALBUM.length + CHUYEN_DI.length, nV = 0, nAnh = 0;
+  ALBUM.concat(CHUYEN_DI).forEach(function(a){ a.anh.forEach(function(h){ if (h.v) nV++; else nAnh++; }); });
+  var song = D.filter(function(x){ return !x.mat && !x.tt; }).length;
+  o.innerHTML =
+    '<button data-t="kn"><span class="bt">📷</span><span><b>Kỷ niệm</b><small>'+nA+' dịp · '+nAnh+' ảnh, '+nV+' video: cưới, tất niên, mừng thọ, Sầm Sơn…</small></span><span class="mui">›</span></button>'+
+    '<button data-t="gp"><span class="bt">🌳</span><span><b>Gia phả</b><small>'+D.length+' người, từ cụ kị đến các cháu, xem theo nhà hoặc theo cây</small></span><span class="mui">›</span></button>'+
+    '<button data-t="goi"><span class="bt">💬</span><span><b>Gọi nhau là gì</b><small>Chọn hai người, xem gọi nhau là bác, chú, cô hay dì</small></span><span class="mui">›</span></button>';
+  o.onclick = function(e){ var b = e.target.closest("button[data-t]"); if (b) sang(b.dataset.t); };
+}
+function veHet(){ veKhamPha(); veChu(); veAi(); veCay(); veKe(); veGoi(); veSapToi(); veTuongNho(); veAnh(); veAnhMoi(); veDaiDien(); }
 
 function khoiDong(){
   lapDen();
@@ -2143,6 +2180,7 @@ function khoiDong(){
   $("#doi-nguoi").onclick = raKhoiNha;
   hienCau(); setInterval(hienCau, 6500);
   $("#tab").onclick = function(e){ var b = e.target.closest("button"); if (b) sang(b.dataset.t); };
+  if (!doc("nhaminh_xem_kn")){ var bk = document.querySelector('nav.tab button[data-t=kn]'); if (bk) bk.classList.add("cham"); }
   document.querySelectorAll("[data-di]").forEach(function(b){ b.onclick = function(){ sang(b.dataset.di); }; });
   $("#tim").oninput = veAi;
   $("#loc").onclick = function(e){ var b = e.target.closest("button"); if (!b) return; LOC = b.dataset.n; document.querySelectorAll("#loc button").forEach(function(x){ x.classList.toggle("on", x===b); }); veAi(); };
