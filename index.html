@@ -984,7 +984,14 @@ function mau(A,B){
     if (!r.ruot) r.ghi = gt(B,"Anh em","Chị em","Anh chị em")+" họ.";
   } else if (gd === 1){
     var ngoai = P[ca[1]].g === "f";
-    if (tren){ r.k="bac"; r.t="bác"; }
+    if (tren){
+      r.k="bac"; r.t="bác";
+      // Nhà mình quen gọi chị gái (và chị họ) của bố là "cô"; vẫn ghi rõ vai bác.
+      if (!ngoai && P[B].g === "f"){
+        r.t = "cô";
+        r.ghi = (ia===2 && ib===1 ? "Chị của bố" : "Vai trên bố") + ", theo vai là bác; nhà mình quen gọi là cô.";
+      }
+    }
     else if (ngoai){ r.k=gt(B,"cau","di","caudi"); r.t=gt(B,"cậu","dì","cậu/dì"); }
     else { r.k=gt(B,"chu","co","chuco"); r.t=gt(B,"chú","cô","chú/cô"); }
   } else if (gd === 2){
