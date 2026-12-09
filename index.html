@@ -873,13 +873,13 @@ var D = [
  {id:"thuy", ns:"26/3", nam:1981, n:"Đỗ Thị Thủy", s:"Thủy", g:"f", p:"bach", o:3},
  {id:"duyen", ns:"18/2", nam:1979, n:"Dương Văn Duyên", s:"Duyên", g:"m", sp:"thuy"},
  {id:"trung", n:"Đỗ Thành Trung", s:"Trung", g:"m", p:"bach", o:4},
- {id:"lanT", n:"Nguyễn Thị Lan", s:"Lan", g:"f", sp:"trung"},
+ {id:"lanT", ns:"21/6", n:"Nguyễn Thị Lan", s:"Lan", g:"f", sp:"trung"},
  {id:"hien2", ns:"29/4", nam:1986, n:"Đỗ Thị Hiền", s:"Hiền", g:"f", p:"bach", o:5},
  {id:"du", n:"Mai Văn Dư", s:"Dư", g:"m", sp:"hien2"},
  // Đời 5 — nhà ông Sách
  {id:"hong", ns:"3/6", nam:1979, n:"Lê Thị Hồng", s:"Hồng", g:"f", p:"sach", o:1},
  {id:"tien", ns:"5/7", nam:1977, n:"Vũ Văn Tiến", s:"Tiến", g:"m", sp:"hong"},
- {id:"nhung", nam:1981, n:"Lê Thị Nhung", s:"Nhung", g:"f", p:"sach", o:2},
+ {id:"nhung", ns:"11/8", nam:1981, n:"Lê Thị Nhung", s:"Nhung", g:"f", p:"sach", o:2},
  {id:"minh", ns:"20/8", nam:1976, n:"Nguyễn Tuấn Minh", s:"Minh", g:"m", sp:"nhung"},
  {id:"hung", ns:"29/4", nam:1987, n:"Lê Hữu Hùng", s:"Hùng", g:"m", p:"sach", o:3},
  {id:"my", ns:"12/10", nam:1991, n:"Đỗ Thị Mỹ", s:"Mỹ", g:"f", sp:"hung"},
@@ -897,7 +897,7 @@ var D = [
  {id:"nhi", n:"Lê Ngọc Nhi", s:"Nhi", g:"f", p:"binh", o:1},
  {id:"thu", n:"Lê Ngọc Thư", s:"Thư", g:"f", p:"binh", o:2},
  {id:"nguyen", n:"Lê Hữu Nguyên", s:"Nguyên", g:"m", p:"binh", o:3},
- {id:"quang", n:"Quang", s:"Quang", g:"m", p:"bang", o:1, me:"bang_c1", ghi:"Họ theo bố, chưa rõ."},
+ {id:"quang", ns:"23/1", nam:2015, n:"Đăng Quang", s:"Quang", g:"m", p:"bang", o:1, me:"bang_c1", ghi:"Họ theo bố, chưa rõ."},
  {id:"xmai", n:"Xuân Mai", s:"Xuân Mai", g:"f", p:"bang", o:2, me:"diep", ghi:"Con chị Bằng và anh Điệp. Họ theo bố, chưa rõ."},
  {id:"mi", n:"Xuân Mi", s:"Xuân Mi", g:"f", p:"bang", o:3, me:"diep", ghi:"Con chị Bằng và anh Điệp. Họ theo bố, chưa rõ."},
  {id:"tung", n:"Đỗ Văn Tùng", s:"Tùng", g:"m", p:"thanhB", o:1, me:"xuan"},
@@ -914,14 +914,14 @@ var D = [
  {id:"tuananh", n:"Dương Tuấn Anh", s:"Tuấn Anh", g:"m", p:"thuy", o:2},
  {id:"anh", n:"Dương Ngọc Ánh", s:"Ánh", g:"f", p:"thuy", o:3},
  {id:"mngoc", n:"Đỗ Minh Ngọc", s:"Minh Ngọc", g:"f", p:"trung", o:1},
- {id:"nlinh", n:"Đỗ Ngọc Linh", s:"Linh", g:"f", p:"trung", o:2},
+ {id:"nlinh", ns:"1/5", n:"Đỗ Ngọc Linh", s:"Linh", g:"f", p:"trung", o:2},
  {id:"khoi", n:"Đỗ Minh Khôi", s:"Khôi", g:"m", p:"trung", o:3},
  {id:"tuananhV", n:"Vũ Tuấn Anh", s:"Tuấn Anh", g:"m", p:"hong", o:1},
  {id:"thao", n:"Vy Thảo", s:"Vy Thảo", g:"f", sp:"tuananhV", cuoi:"4/12/2026", ghi:"Quê Đắk Lắk. Cưới anh Tuấn Anh ngày 4/12/2026. Chưa rõ họ."},
  {id:"qtrang", ns:"2/9", nam:2003, n:"Vũ Quỳnh Trang", s:"Trang", g:"f", p:"hong", o:2},
  {id:"tuanson", ns:"12/9", n:"Vũ Tuấn Sơn", s:"Tuấn Sơn", g:"m", p:"hong", o:3},
- {id:"vu", n:"Nguyễn Tuấn Vũ", s:"Vũ", g:"m", p:"nhung", o:1},
- {id:"manh", n:"Nguyễn Tuấn Mạnh", s:"Mạnh", g:"m", p:"nhung", o:2},
+ {id:"vu", ns:"24/3", nam:2003, n:"Nguyễn Tuấn Vũ", s:"Vũ", g:"m", p:"nhung", o:1},
+ {id:"manh", ns:"14/3", nam:2005, n:"Nguyễn Tuấn Mạnh", s:"Mạnh", g:"m", p:"nhung", o:2},
  {id:"phuc", ns:"25/1", nam:2021, n:"Lê Hữu Nguyên Phúc", s:"Phúc", g:"m", p:"hung", o:1},
  {id:"phong", ns:"31/8", nam:2023, n:"Lê Hữu Nguyên Phong", s:"Phong", g:"m", p:"hung", o:2},
  {id:"vy", n:"Trần Kiều Vy", s:"Vy", g:"f", p:"duong", o:1},
@@ -2011,6 +2011,7 @@ function sang(t, khongGhi){
    ========================================================== */
 var THU_MUC_ANH = "anh/";
 var CHAN_DUNG = {
+  nhi:"cd/nhi.jpg", thu:"cd/thu.jpg", quang:"cd/quang.jpg",
   anh:"cd/anh.jpg", bach:"cd/bach.jpg", bang:"cd/bang.jpg", binh:"cd/binh.jpg", diep:"cd/diep.jpg", dthai:"cd/dthai.jpg", dtloan:"cd/dtloan.jpg", du:"cd/du.jpg", duong:"cd/duong.jpg", duyen:"cd/duyen.jpg", hai:"cd/hai.jpg", hien:"cd/hien.jpg", hoa:"cd/hoa.jpg", hung:"cd/hung.jpg", hung2:"cd/hung2.jpg", khoi:"cd/khoi.jpg", lanD:"cd/lanD.jpg", lanT:"cd/lanT.jpg", loan:"cd/loan.jpg", mngoc:"cd/mngoc.jpg", my:"cd/my.jpg", nam:"cd/nam.jpg", nhung:"cd/nhung.jpg", nlinh:"cd/nlinh.jpg", oanh:"cd/oanh.jpg", phong:"cd/phong.jpg", phongT:"cd/phongT.jpg", phuc:"cd/phuc.jpg", phuong:"cd/phuong.jpg", sach:"cd/sach.jpg", sich:"cd/sich.jpg", thanhS:"cd/thanhS.jpg", thuy:"cd/thuy.jpg", trung:"cd/trung.jpg", tuananhV:"cd/tuananhV.jpg", tuanson:"cd/tuanson.jpg", qtrang:"cd/qtrang.jpg", minh:"cd/minh.jpg", manh:"cd/manh.jpg", vu:"cd/vu.jpg", hong:"cd/hong.jpg", tien:"cd/tien.jpg", tung:"cd/tung.jpg", thinh:"cd/thinh.jpg", hien2:"cd/hien2.jpg", dbeo:"cd/dbeo.jpg", banh:"cd/banh.jpg", truan:"cd/truan.jpg", klam:"cd/klam.jpg", tuananh:"cd/tuananh.jpg", anH:"cd/anhuu.jpg", long:"cd/long.jpg", vy:"cd/vy.jpg", dianh:"cd/dianh.jpg", tanh:"cd/tanh.jpg", vananh:"cd/vananh.jpg"
 };
 var ALBUM = [
