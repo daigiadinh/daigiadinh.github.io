@@ -320,21 +320,28 @@ header.dau{overflow:hidden}
 .troi{position:relative}
 .lop-anh{position:absolute;inset:0;pointer-events:none}
 .anh-sao{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:2}
-.anh-sao img{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #ffd77a;box-shadow:0 0 0 4px rgba(255,215,122,.16),0 0 26px 8px rgba(255,196,90,.5);animation:no-anh .45s cubic-bezier(.2,1.5,.4,1) both}
-.anh-sao span{position:absolute;left:0;top:30px;transform:translateX(-50%);white-space:nowrap;font:700 11.5px 'Be Vietnam Pro',sans-serif;color:#fbf0d2;background:rgba(20,13,10,.78);border:1px solid rgba(233,201,119,.35);padding:2px 9px;border-radius:12px;animation:hienra2 .3s .2s both}
-.anh-sao.di img,.anh-sao.di span{animation:tat-anh .3s ease forwards}
-@keyframes no-anh{0%{opacity:0;transform:scale(.15)}100%{opacity:1;transform:scale(1)}}
-@keyframes tat-anh{to{opacity:0;transform:scale(.6)}}
-.anh-sao.di span{animation-name:tat-chu}
+.anh-sao img{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #ffd77a;box-shadow:0 0 0 4px rgba(255,215,122,.16),0 0 26px 8px rgba(255,196,90,.5);animation:hien-anh 1s .25s cubic-bezier(.22,.8,.3,1) both,tho-anh 2s 1.3s ease-in-out infinite}
+.anh-sao::before{content:"";position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95) 0,rgba(255,214,122,.55) 22%,rgba(255,190,90,.18) 45%,transparent 68%);pointer-events:none;animation:bung-sang 1.1s ease-out both}
+.anh-sao::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,220,140,.9);pointer-events:none;animation:song-sang 1.2s .55s ease-out both}
+.anh-sao span{position:absolute;left:0;top:30px;transform:translateX(-50%);white-space:nowrap;font:700 11.5px 'Be Vietnam Pro',sans-serif;color:#fbf0d2;background:rgba(20,13,10,.78);border:1px solid rgba(233,201,119,.35);padding:2px 9px;border-radius:12px;animation:chu-len .6s .85s ease-out both}
+.anh-sao em{position:absolute;left:0;top:52px;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Be Vietnam Pro',sans-serif;font-style:normal;color:#1a0f0b;background:#ffd77a;padding:1px 8px;border-radius:10px;animation:chu-len .6s 1.1s ease-out both}
+@keyframes bung-sang{0%{opacity:0;transform:scale(.1)}35%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes song-sang{0%{opacity:0;transform:scale(.5)}20%{opacity:.9}100%{opacity:0;transform:scale(1.9)}}
+@keyframes hien-anh{0%{opacity:0;transform:scale(.18);filter:blur(6px) brightness(2.4)}55%{opacity:1;filter:blur(1.5px) brightness(1.35)}100%{opacity:1;transform:scale(1);filter:none}}
+@keyframes tho-anh{0%,100%{box-shadow:0 0 0 4px rgba(255,215,122,.16),0 0 22px 6px rgba(255,196,90,.45)}50%{box-shadow:0 0 0 5px rgba(255,215,122,.24),0 0 34px 12px rgba(255,196,90,.62)}}
+@keyframes chu-len{0%{opacity:0;transform:translate(-50%,6px)}100%{opacity:1;transform:translate(-50%,0)}}
+@keyframes lan-anh{0%{opacity:1;transform:scale(1);filter:none}100%{opacity:0;transform:scale(.2);filter:blur(5px) brightness(2.2)}}
+@keyframes chu-tat{to{opacity:0;transform:translate(-50%,4px)}}
+.anh-sao.di img{animation:lan-anh .65s cubic-bezier(.5,0,.75,.4) forwards}
+.anh-sao.di span,.anh-sao.di em{animation:chu-tat .35s ease forwards}
+.anh-sao.di::before{animation:tat-chu .3s forwards}
 @keyframes tat-chu{to{opacity:0}}
-.anh-sao em{position:absolute;left:0;top:52px;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Be Vietnam Pro',sans-serif;font-style:normal;color:#1a0f0b;background:#ffd77a;padding:1px 8px;border-radius:10px;animation:hienra2 .3s .3s both}
 .anh-sao.giu img{animation:none;box-shadow:0 0 0 3px #ffd77a,0 0 0 7px rgba(255,215,122,.3),0 0 30px 10px rgba(255,196,90,.6)}
 .lop-anh .cham2{position:absolute;transform:translateX(-50%);white-space:nowrap;font:600 11px 'Be Vietnam Pro',sans-serif;color:#ffd77a;background:rgba(20,13,10,.88);border:1px solid rgba(233,201,119,.5);padding:2px 10px;border-radius:10px;animation:hienra2 .3s both}
-.anh-sao.di em{animation:tat-chu .3s ease forwards}
 .troi .sao.sang{animation:none;opacity:1}
 .troi .sao circle{transform-box:fill-box;transform-origin:center;transition:transform .6s ease}
 .troi .sao.sang circle{transform:scale(1.9)}
-.troi .sao circle{transition-duration:.35s}
+.troi .sao circle{transition-duration:.7s;transition-timing-function:cubic-bezier(.3,.7,.3,1)}
 
 .troi{width:112%;margin:0 -6%;max-width:none}
 @media(min-width:560px){.troi{width:100%;max-width:500px;margin:0 auto}}
@@ -1701,7 +1708,7 @@ function nhipSao(noi, toi, dong, co){
     var ok = gs.every(function(g){ if (!g) return false; var p = tam(g, b); return hop(p, b) && !(pt && Math.hypot(p.x - pt.x, p.y - pt.y) < 80); });
     if (!ok && ++thu < 40){ st.t = setTimeout(mot, 20); return; }
     thu = 0; if (!ok){ st.t = setTimeout(mot, 500); return; }
-    var dai = n.some(function(id){ return snhat[id]; }) ? 4000 : 2000;
+    var dai = n.some(function(id){ return snhat[id]; }) ? 4500 : 3000;
     var os = n.map(function(id, i){
       gs[i].classList.add("sang");
       var o = document.createElement("button"); o.className = "anh-sao"; o.setAttribute("aria-label", P[id].n);
@@ -1723,8 +1730,8 @@ function nhipSao(noi, toi, dong, co){
       clearTimeout(st.tt); clearTimeout(st.t); st.giu = 0;
       os.forEach(function(o){ o.classList.add("di"); }); gs.forEach(function(g){ g.classList.remove("sang"); });
       var gy = st.goi; st.goi = null; if (gy) gy.remove();
-      setTimeout(function(){ os.forEach(function(o){ o.remove(); }); }, 320);
-      if (!nhanh) st.t = setTimeout(mot, (vong ? 4000 : 500) + 300);
+      setTimeout(function(){ os.forEach(function(o){ o.remove(); }); }, 700);
+      if (!nhanh) st.t = setTimeout(mot, (vong ? 4000 : 500) + 650);
     }
     function dat(){
       if (!os[0].isConnected || os[0].classList.contains("di")) return;
@@ -1742,7 +1749,7 @@ function nhipSao(noi, toi, dong, co){
       if (!st.ve){ st.ve = 1; requestAnimationFrame(function(){ st.ve = 0; dat(); }); }
     }
     dat();
-    st.tt = setTimeout(tat, dai - 300);
+    st.tt = setTimeout(tat, dai - 650);
   }
   st.t = setTimeout(mot, dong ? 3000 : 1400);
 }
