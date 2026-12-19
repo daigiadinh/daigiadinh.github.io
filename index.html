@@ -617,7 +617,7 @@ details.vaive-hop .vaive{margin-top:10px}
 #dai-dien b{display:block;font-family:'Lora',serif;font-size:21px;line-height:1.25}
 #dai-dien small{opacity:.8;font-size:13px}
 /* chuyến đi */
-.album.chuyen .bia{background:linear-gradient(150deg,#1f5f7a,#2b8aa8 60%,#7cc4c9);display:grid;place-items:center;font-size:40px}
+.album.chuyen .bia{background-color:#1f5f7a;background-size:cover;background-position:center;background-repeat:no-repeat;display:grid;place-items:center;font-size:40px}
 .album.chuyen b{color:#1f5f7a}
 .khu-ke{margin-top:22px}
 .ke-mot{background:var(--trang);border:1px solid var(--vien);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14px}
@@ -673,10 +673,17 @@ details.goi-y .cau-hoi{margin-top:8px}
 /* ===== ẢNH ===== */
 .av.co-anh{background-size:cover;background-position:center 25%;color:transparent}
 .ds-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.album{border:0;padding:0;background:var(--trang);border-radius:18px;overflow:hidden;box-shadow:var(--bong);text-align:left;color:inherit;font:inherit}
+@media(min-width:700px){.ds-album{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+.album{border:0;padding:0;background:var(--trang);border-radius:18px;overflow:hidden;box-shadow:var(--bong);text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.album:active{transform:scale(.98)}
+@media(hover:hover){.album:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(60,30,10,.35)}.album:hover .bia{transform:scale(1.04)}}
+.album .bia-k{position:relative;overflow:hidden}
+.album .bia{transition:transform .5s ease}
+.album .nam{position:absolute;left:8px;bottom:8px;font:700 10.5px 'Be Vietnam Pro',sans-serif;letter-spacing:.5px;color:#fff;background:rgba(20,13,10,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:2px 8px;border-radius:10px}
+.album .so-vd{position:absolute;right:8px;bottom:8px;font:700 10.5px 'Be Vietnam Pro',sans-serif;color:#fff;background:rgba(20,13,10,.62);padding:2px 7px;border-radius:10px}
 .album .bia{aspect-ratio:4/3;background:#2a1d17 center/cover no-repeat}
-.album .chu{padding:10px 12px 12px}
-.album b{display:block;font-family:'Lora',serif;font-size:15px;color:var(--muc);line-height:1.25}
+.album .chu{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:3px}
+.album b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:'Lora',serif;font-size:15px;color:var(--muc);line-height:1.25}
 .album small{color:var(--mo);font-size:12px}
 .luoi-anh{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:12px}
 .luoi-anh button{border:0;padding:0;aspect-ratio:1;background:#2a1d17 center/cover no-repeat;border-radius:10px;cursor:zoom-in}
@@ -686,7 +693,9 @@ details.goi-y .cau-hoi{margin-top:8px}
 #den{position:fixed;inset:0;background:#0c0806;z-index:60;display:none;flex-direction:column}
 #den.on{display:flex}
 #den .khung{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
-#den img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+#den img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;transition:filter .35s ease}
+#den img.dang-tai{filter:blur(3px) brightness(.92)}
+#den img{width:100%;height:100%}
 #den .nut{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.1);color:#f3e6c8;width:44px;height:44px;border-radius:50%;font-size:22px}
 #den .truoc{left:8px} #den .sau{right:8px}
 #den .dong-den{position:absolute;top:10px;right:10px;border:0;background:rgba(255,255,255,.12);color:#f3e6c8;width:40px;height:40px;border-radius:50%;font-size:20px;z-index:2}
@@ -816,7 +825,7 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 </main>
 
-<footer>Nhà mình · Chung một gốc · cập nhật 08/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
+<footer>Nhà mình · Chung một gốc · cập nhật 19/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
 <div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><form id="den-khoa" autocomplete="off"><div style="font-size:28px">🔒</div><b>Video riêng tư</b><small>Nhập mã để xem</small><input id="den-ma" type="password" inputmode="numeric" maxlength="8" aria-label="Mã xem video"><button type="submit">Mở video</button><div class="loi" id="den-loi"></div></form><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
 <div id="hoso"><div class="hop" id="hoso-hop"></div></div>
@@ -1291,7 +1300,7 @@ function veGoi(){
 /* --- Chuyến đi --- */
 var CHUYEN_DI = [
   { id:"ss2026", ten:"Biển Sầm Sơn", ngay:"14 – 16/6/2026", sx:20260614, noi:"Vila Thắng Thảo, Sầm Sơn, Thanh Hóa", dai:"3 ngày 2 đêm", ds:SAM_SON,
-    bia:"2026-06-sam-son-08.jpg",
+    bia:"2026-06-sam-son-10.jpg",
     anh:[
       { f:"2026-06-sam-son-08.jpg", ghi:"Cả nhà trên biển Sầm Sơn" },
       { f:"2026-06-sam-son-bien.jpg", v:"2026-06-sam-son-bien.mp4", ghi:"Tắm biển" },
@@ -1656,6 +1665,15 @@ function veBauTroi(noi, toi, dong){
   noi.innerHTML = h.join("");
   noi.classList.toggle("dong", !!dong);
   nhipSao(noi, (noi.id === "cay-vao" && toi) ? "-" : toi, dong, co);
+}
+/* Ảnh lớn: hiện ngay ảnh nhỏ (mờ nhẹ), tải xong ảnh lớn thì thay vào cho nét */
+function taiAnhDen(im, f){
+  var lo = nguonAnh(f, true); im.dataset.f = f;
+  im.src = nguonAnh(f); im.classList.add("dang-tai");
+  var pre = new Image();
+  pre.onload = function(){ if (im.dataset.f === f){ im.src = lo; im.classList.remove("dang-tai"); } };
+  pre.onerror = function(){ if (im.dataset.f === f) im.classList.remove("dang-tai"); };
+  pre.src = lo;
 }
 /* Nhịp sao: mỗi nhịp hai vì sao sáng — ưu tiên vợ chồng, rồi anh chị em, không có thì một người */
 var NHIP = {};
@@ -2292,11 +2310,13 @@ function veAnh(){
     var a = t.o;
     if (t.k === "a"){
       var bia = a.bia || (a.anh[0] && a.anh[0].f);
-      return '<button class="album" data-a="'+a.id+'"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+'</small></div></button>';
+      var nv = a.anh.filter(function(h){ return h.v; }).length, nm = String(a.sx||"").slice(0,4);
+      return '<button class="album" data-a="'+a.id+'"><div class="bia-k"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div>'+(nm?'<span class="nam">'+nm+'</span>':'')+(nv?'<span class="so-vd">▶ '+nv+'</span>':'')+'</div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+'</small></div></button>';
     }
     var so = 0; a.ds.forEach(function(n){ so += n[1].length; });
     var bc = a.bia || (a.anh[0] && a.anh[0].f);
-    return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
+    var nv2 = a.anh.filter(function(h){ return h.v; }).length;
+    return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia-k"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div>'+(a.sx?'<span class="nam">'+String(a.sx).slice(0,4)+'</span>':'')+(nv2?'<span class="so-vd">▶ '+nv2+'</span>':'')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
   }).join("")+'</div>';
   noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
 }
@@ -2317,7 +2337,7 @@ function veAnhMoi(){
   if (!ALBUM.length){ o.style.display="none"; return; }
   var a = ALBUM[0], bia = a.bia || a.anh[0].f;
   o.style.display="";
-  o.innerHTML = '<button class="moi-to" id="anh-moi-mo" style="background-image:url(\''+nguonAnh(bia,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Mới trong nhà</span><b>'+a.ten+'</b><small>'+[a.ngay,a.anh.length+" ảnh"].filter(Boolean).join(" · ")+' · bấm để xem</small></span></button>';
+  o.innerHTML = '<button class="moi-to" id="anh-moi-mo" style="background-image:url(\''+nguonAnh(bia,true)+'\')"><span class="moi-chu"><span class="moi-nhan">Mới trong nhà</span><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+' · bấm để xem</small></span></button>';
   $("#anh-moi-mo").onclick = function(){ ALB_MO=a.id; veAnh(); sang("kn", true); history.pushState({}, "", "#kn/"+a.id); };
 }
 function veDsAlbum(){ if (/^#kn\//.test(location.hash)) history.back(); else { ALB_MO=null; veAnh(); } }
@@ -2347,12 +2367,12 @@ function veDen(){
   vi.pause();
   $("#den-khoa").style.display = "none";
   if (h.v && h.khoa && !KHOA_URL[h.v]){
-    vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; im.src = nguonAnh(h.f, true);
+    vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; taiAnhDen(im, h.f);
     $("#den-khoa").style.display = "block"; $("#den-loi").textContent = ""; $("#den-ma").value = "";
     var maCu = doc("nhaminh_ma_vd"); if (maCu) moVideoKhoa(h, maCu, true);
   }
   else if (h.v){ im.style.display = "none"; vi.style.display = "block"; vi.poster = h.khoa ? "" : nguonAnh(h.f, true); vi.src = h.khoa ? KHOA_URL[h.v] : THU_MUC_ANH + "video/" + h.v; }
-  else { vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; im.src = nguonAnh(h.f, true); }
+  else { vi.removeAttribute("src"); vi.load(); vi.style.display = "none"; im.style.display = ""; taiAnhDen(im, h.f); }
   var c = '<div class="dem">'+a.ten+' · '+(DEN.i+1)+'/'+a.anh.length+'</div>';
   if (h.ghi) c += '<div class="ghi-anh">'+h.ghi+'</div>';
   var ng = (h.nguoi||[]).filter(function(id){ return P[id]; });
