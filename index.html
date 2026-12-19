@@ -1197,9 +1197,9 @@ function doiVC(r, B){ // B là vợ/chồng của người S mà A gọi theo r
     case "anhchi": t = f ? "chị" : "anh"; ghi = f ? "Chị dâu." : "Anh rể."; break;
     case "em": t = "em"; ghi = f ? "Em dâu." : "Em rể."; break;
     case "bac": t = "bác"; ghi = f ? "Bác gái." : "Bác trai."; break;
-    case "chu": t = "cô"; ghi = "Vợ của chú "+P[S].s+". Nhà mình thường gọi là cô (có nơi gọi thím)."; break;
+    case "chu": t = "thím"; ghi = "Vợ của chú "+P[S].s+"."; break;
     case "co":  t = "chú"; ghi = "Chồng của cô "+P[S].s+"."; break;
-    case "chuco": t = f ? "cô" : "chú"; break;
+    case "chuco": t = f ? "thím" : "chú"; ghi = f ? "Vợ của chú "+P[S].s+"." : "Chồng của cô "+P[S].s+"."; break;
     case "cau": t = "mợ"; ghi = "Vợ của cậu "+P[S].s+"."; break;
     case "di":  t = "chú"; ghi = "Chồng của dì "+P[S].s+" (có nơi gọi dượng)."; break;
     case "caudi": t = f ? "mợ" : "chú"; break;
