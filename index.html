@@ -316,6 +316,26 @@ header.dau{overflow:hidden}
 #cong .cay2{margin:12px auto 0}
 .lien-ket{border:0;background:none;color:#e9c977;text-decoration:underline;font-size:13px;margin-top:10px;opacity:.85}
 /* ===== BẦU TRỜI SAO ===== */
+/* nhịp sao: hai vì sao */
+.troi{position:relative}
+.lop-anh{position:absolute;inset:0;pointer-events:none}
+.anh-sao{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;z-index:2}
+.anh-sao img{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #ffd77a;box-shadow:0 0 0 4px rgba(255,215,122,.16),0 0 26px 8px rgba(255,196,90,.5);animation:no-anh .45s cubic-bezier(.2,1.5,.4,1) both}
+.anh-sao span{position:absolute;left:0;top:30px;transform:translateX(-50%);white-space:nowrap;font:700 11.5px 'Be Vietnam Pro',sans-serif;color:#fbf0d2;background:rgba(20,13,10,.78);border:1px solid rgba(233,201,119,.35);padding:2px 9px;border-radius:12px;animation:hienra2 .3s .2s both}
+.anh-sao.di img,.anh-sao.di span{animation:tat-anh .3s ease forwards}
+@keyframes no-anh{0%{opacity:0;transform:scale(.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes tat-anh{to{opacity:0;transform:scale(.6)}}
+.anh-sao.di span{animation-name:tat-chu}
+@keyframes tat-chu{to{opacity:0}}
+.anh-sao em{position:absolute;left:0;top:52px;transform:translateX(-50%);white-space:nowrap;font:600 10.5px 'Be Vietnam Pro',sans-serif;font-style:normal;color:#1a0f0b;background:#ffd77a;padding:1px 8px;border-radius:10px;animation:hienra2 .3s .3s both}
+.anh-sao.giu img{animation:none;box-shadow:0 0 0 3px #ffd77a,0 0 0 7px rgba(255,215,122,.3),0 0 30px 10px rgba(255,196,90,.6)}
+.lop-anh .cham2{position:absolute;transform:translateX(-50%);white-space:nowrap;font:600 11px 'Be Vietnam Pro',sans-serif;color:#ffd77a;background:rgba(20,13,10,.88);border:1px solid rgba(233,201,119,.5);padding:2px 10px;border-radius:10px;animation:hienra2 .3s both}
+.anh-sao.di em{animation:tat-chu .3s ease forwards}
+.troi .sao.sang{animation:none;opacity:1}
+.troi .sao circle{transform-box:fill-box;transform-origin:center;transition:transform .6s ease}
+.troi .sao.sang circle{transform:scale(1.9)}
+.troi .sao circle{transition-duration:.35s}
+
 .troi{width:112%;margin:0 -6%;max-width:none}
 @media(min-width:560px){.troi{width:100%;max-width:500px;margin:0 auto}}
 header.dau,#cong{overflow-x:hidden}
@@ -1609,7 +1629,7 @@ function veBauTroi(noi, toi, dong){
     if (co[x.id]) lon *= 1.35;
     if (x.som){ lon *= 0.6; loi = '#b8a98c'; }
     var tre = (0.2 + gg*0.18 + r()*0.15).toFixed(2), nhap = f(r()*4);
-    h.push('<g class="hien" style="animation-delay:'+tre+'s"><g class="sao" style="animation-delay:'+nhap+'s"><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(lon*3.4)+'" fill="url(#'+u+(bac?'qb':'qd')+')"/><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(lon)+'" fill="'+loi+'"/></g></g>');
+    h.push('<g class="hien" style="animation-delay:'+tre+'s"><g class="sao" data-s="'+x.id+'" style="animation-delay:'+nhap+'s"><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(lon*3.4)+'" fill="url(#'+u+(bac?'qb':'qd')+')"/><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(lon)+'" fill="'+loi+'"/></g></g>');
   });
   // tên trên đường về gốc
   if (duong.length){
@@ -1627,6 +1647,104 @@ function veBauTroi(noi, toi, dong){
   h.push('</g></svg>');
   noi.innerHTML = h.join("");
   noi.classList.toggle("dong", !!dong);
+  nhipSao(noi, (noi.id === "cay-vao" && toi) ? "-" : toi, dong, co);
+}
+/* Nhịp sao: mỗi nhịp hai vì sao sáng — ưu tiên vợ chồng, rồi anh chị em, không có thì một người */
+var NHIP = {};
+function capSao(bo){
+  var co = function(id){ return CHAN_DUNG[id] && P[id] && !P[id].mat && !bo[id]; }, dung = {}, ds = [];
+  D.forEach(function(x){
+    if (x.sp && !x.ly && co(x.id) && co(x.sp) && !dung[x.id] && !dung[x.sp]){ ds.push([x.sp, x.id]); dung[x.id] = dung[x.sp] = 1; }
+  });
+  var nhom = {};
+  D.forEach(function(x){ if (co(x.id) && !dung[x.id]){ var k = x.p || ("_" + x.id); (nhom[k] = nhom[k] || []).push(x.id); } });
+  Object.keys(nhom).forEach(function(k){
+    var a = nhom[k].sort(function(){ return Math.random() - .5; });
+    for (var i = 0; i < a.length; i += 2) ds.push(a.slice(i, i + 2));
+  });
+  return ds;
+}
+function nhipSao(noi, toi, dong, co){
+  var k = noi.id; if (NHIP[k]){ NHIP[k].dung = 1; clearTimeout(NHIP[k].t); clearTimeout(NHIP[k].tt); }
+  if (toi === "-") return;
+  var st = {dung:0}; NHIP[k] = st;
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch(e){}
+  var bo = {}; if (co) for (var c in co) bo[c] = 1; if (toi) bo[toi] = 1;
+  var ds = capSao(bo); if (!ds.length) return;
+  // sinh nhật hôm nay / ngày mai
+  var nay = new Date(), mai = new Date(+nay + 864e5), khop = function(d, ns){ var p = ns.split("/"); return +p[0] === d.getDate() && +p[1] === d.getMonth() + 1; };
+  var snhat = {}; D.forEach(function(x){ if (x.ns && !x.mat && CHAN_DUNG[x.id]){ if (khop(nay, x.ns)) snhat[x.id] = "hôm nay"; else if (khop(mai, x.ns)) snhat[x.id] = "ngày mai"; } });
+  // người thân gần của người đang xem
+  var gan = {};
+  if (toi && P[toi]){ var t = P[toi], g0 = t.sp ? P[t.sp] : t; gan[g0.id] = 1; D.forEach(function(y){ if (y.sp === g0.id || y.id === g0.p || (g0.p && (y.p === g0.p || y.sp === g0.p)) || y.p === g0.id) gan[y.id] = 1; }); }
+  function hang0(){
+    var bac = function(n){ return n.some(function(id){ return snhat[id]; }) ? 0 : n.length === 2 && P[n[1]].sp === n[0] ? 1 : n.length === 2 ? 2 : 3; };
+    return ds.slice().sort(function(){ return Math.random() - .5; }).sort(function(x, y){
+      return bac(x) - bac(y) || (n2g(y) - n2g(x)) || (doi(x[0]) - doi(y[0]));
+    });
+    function n2g(n){ return n.some(function(id){ return gan[id]; }) ? 1 : 0; }
+  }
+  var lop = document.createElement("div"); lop.className = "lop-anh"; noi.appendChild(lop);
+  var hang = hang0().reverse(), vong = 0, thu = 0;
+  function lay(){ if (!hang.length){ vong++; hang = hang0().reverse(); } return hang.pop(); }
+  function tai(n){ n.forEach(function(id){ var im = new Image(); im.src = "anh/" + CHAN_DUNG[id]; }); }
+  var sau = lay(); tai(sau);
+  function thay(){ var b = noi.getBoundingClientRect(); return b.bottom > 60 && b.top < innerHeight - 60; }
+  function tam(g, b){ var a = g.getBoundingClientRect(); return {x: a.left + a.width/2 - b.left, y: a.top + a.height/2 - b.top}; }
+  function hop(p, b){ var x0 = p.x + b.left; return p.x > 30 && p.x < b.width - 30 && p.y > 30 && p.y < b.height - 44 && x0 > 32 && x0 < innerWidth - 32; }
+  function mot(){
+    if (st.dung || !noi.isConnected) return;
+    if (document.hidden || !thay()){ st.t = setTimeout(mot, 1500); return; }
+    var n = sau; sau = lay(); tai(sau);
+    var b = noi.getBoundingClientRect(), gt = toi && noi.querySelector('[data-s="'+toi+'"]'), pt = gt && tam(gt, b);
+    var gs = n.map(function(id){ return noi.querySelector('[data-s="'+id+'"]'); });
+    var ok = gs.every(function(g){ if (!g) return false; var p = tam(g, b); return hop(p, b) && !(pt && Math.hypot(p.x - pt.x, p.y - pt.y) < 80); });
+    if (!ok && ++thu < 40){ st.t = setTimeout(mot, 20); return; }
+    thu = 0; if (!ok){ st.t = setTimeout(mot, 500); return; }
+    var dai = n.some(function(id){ return snhat[id]; }) ? 4000 : 2000;
+    var os = n.map(function(id, i){
+      gs[i].classList.add("sang");
+      var o = document.createElement("button"); o.className = "anh-sao"; o.setAttribute("aria-label", P[id].n);
+      o.innerHTML = '<img src="anh/'+CHAN_DUNG[id]+'" alt=""><span>'+(toi ? nhanDuong(toi, id) : tenGon(id))+'</span>' + (snhat[id] ? '<em>🎂 Sinh nhật '+snhat[id]+'</em>' : '');
+      o.onclick = function(e){
+        e.stopPropagation();
+        if (!st.giu){ // chạm lần 1: giữ lại
+          st.giu = 1; clearTimeout(st.t); clearTimeout(st.tt);
+          os.forEach(function(x){ x.classList.add("giu"); });
+          st.goi = document.createElement("div"); st.goi.className = "cham2"; st.goi.textContent = "Chạm lần nữa vào ảnh để xem"; lop.appendChild(st.goi); dat();
+          st.tt = setTimeout(tat, 8000); return;
+        }
+        st.giu = 0; tat(true);
+        if (k === "cay-vao") hienSao(id); else moHoSo(id);
+      };
+      lop.appendChild(o); return o;
+    });
+    function tat(nhanh){
+      clearTimeout(st.tt); clearTimeout(st.t); st.giu = 0;
+      os.forEach(function(o){ o.classList.add("di"); }); gs.forEach(function(g){ g.classList.remove("sang"); });
+      var gy = st.goi; st.goi = null; if (gy) gy.remove();
+      setTimeout(function(){ os.forEach(function(o){ o.remove(); }); }, 320);
+      if (!nhanh) st.t = setTimeout(mot, (vong ? 4000 : 500) + 300);
+    }
+    function dat(){
+      if (!os[0].isConnected || os[0].classList.contains("di")) return;
+      var b2 = noi.getBoundingClientRect(), ps = gs.map(function(g){ return tam(g, b2); });
+      if (ps.length === 2){
+        var dx = ps[1].x - ps[0].x, dy = ps[1].y - ps[0].y, can = 78;
+        if (Math.abs(dx) < can && Math.abs(dy) < 66){
+          var ux = Math.abs(dx) < 4 ? 1 : dx / Math.abs(dx), m = (can - Math.abs(dx)) / 2;
+          ps[0] = {x: ps[0].x - ux*m, y: ps[0].y}; ps[1] = {x: ps[1].x + ux*m, y: ps[1].y};
+        }
+      }
+      var mx = 0, my = 0;
+      ps.forEach(function(p, i){ var x = Math.min(Math.max(p.x, 30 - b2.left), innerWidth - b2.left - 30); os[i].style.left = x + "px"; os[i].style.top = p.y + "px"; mx += x / ps.length; my = Math.max(my, p.y); });
+      if (st.goi){ var w = st.goi.offsetWidth; st.goi.style.left = Math.min(Math.max(mx, w/2 + 8 - b2.left), innerWidth - b2.left - w/2 - 8) + "px"; st.goi.style.top = (my + (n.some(function(id){ return snhat[id]; }) ? 74 : 54)) + "px"; }
+      if (!st.ve){ st.ve = 1; requestAnimationFrame(function(){ st.ve = 0; dat(); }); }
+    }
+    dat();
+    st.tt = setTimeout(tat, dai - 300);
+  }
+  st.t = setTimeout(mot, dong ? 3000 : 1400);
 }
 function nhanDuong(toi, id){ var x = P[id]; if (x.tt) return x.s; var r = goiLa(toi, id); if (r.k === 'x') return tenGon(id); var t = tenGoi(r, id); if (['cha','ong','ba','vc','cha_vc','ong_vc','ba_vc'].indexOf(r.k) >= 0) t += ' ' + x.s; return t; }
 function tenGon(id){ var x = P[id]; if (x.tt) return x.s; var g = doi(id); return (g <= 3 ? (x.g==="f"?"cụ bà ":"cụ ") : g === 4 ? (x.g==="f"?"bà ":"ông ") : "") + x.s; }
