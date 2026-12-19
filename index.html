@@ -374,6 +374,20 @@ header.dau{overflow:hidden}
 #chieu .ch-dung{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;font-size:30px;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
 #chieu.dung .ch-dung{opacity:1}
 @media (prefers-reduced-motion: reduce){.trailer .lop,#chieu .lop{animation:none!important}}
+
+/* nhạc nền */
+#nut-nhac{position:fixed;right:14px;bottom:20px;z-index:250;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,201,119,.55);background:rgba(20,13,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#e9c977;display:grid;place-items:center;box-shadow:0 8px 22px -8px rgba(0,0,0,.6);cursor:pointer;padding:0}
+@media(max-width:699px){#nut-nhac{bottom:84px;right:12px}}
+#nut-nhac .song{display:flex;align-items:flex-end;gap:3px;height:16px}
+#nut-nhac .song i{width:3px;height:5px;border-radius:2px;background:#e9c977;display:block}
+#nut-nhac.dang .song i{animation:song-nhac .9s ease-in-out infinite}
+#nut-nhac.dang .song i:nth-child(2){animation-delay:.2s}#nut-nhac.dang .song i:nth-child(3){animation-delay:.4s}#nut-nhac.dang .song i:nth-child(4){animation-delay:.1s}
+@keyframes song-nhac{0%,100%{height:4px}50%{height:16px}}
+#nut-nhac:not(.dang)::after{content:"";position:absolute;width:26px;height:2px;background:#e9c977;transform:rotate(-45deg);opacity:.85}
+#nut-nhac.moi{animation:moi-nhac 2.4s ease-in-out 3}
+@keyframes moi-nhac{0%,100%{box-shadow:0 0 0 0 rgba(233,201,119,.5)}50%{box-shadow:0 0 0 10px rgba(233,201,119,0)}}
+#nut-nhac.o-cong{bottom:auto;top:14px;right:14px}
+#nut-nhac.o-chieu{bottom:auto;top:62px}
 /* ===== BẦU TRỜI SAO ===== */
 /* nhịp sao: hai vì sao */
 .troi{position:relative}
@@ -885,6 +899,8 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 <footer>Nhà mình · Chung một gốc · cập nhật 19/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
+<audio id="nhac-nen" preload="none"></audio>
+<button id="nut-nhac" class="moi" aria-label="Bật/tắt nhạc nền" title="Nhạc nền"><span class="song"><i></i><i></i><i></i><i></i></span></button>
 <div id="chieu" aria-hidden="true"><div class="lop" id="ch-a"></div><div class="lop" id="ch-b"></div><div class="ch-mo"></div>
 <div class="ch-tren"><div class="ch-vach"><i id="ch-vach"></i></div><span class="ch-dem" id="ch-dem"></span><button id="ch-dong" aria-label="Đóng">×</button></div>
 <button class="ch-trai" id="ch-trai" aria-label="Ảnh trước">‹</button><button class="ch-phai" id="ch-phai" aria-label="Ảnh sau">›</button>
@@ -1730,6 +1746,40 @@ function veBauTroi(noi, toi, dong){
   nhipSao(noi, (noi.id === "cay-vao" && toi) ? "-" : toi, dong, co);
 }
 
+
+/* ===== NHẠC NỀN: phát lần lượt 3 bài rồi lặp lại ===== */
+var NHAC = {ds:["anh/nhac/nen-1.mp3","anh/nhac/nen-2.mp3","anh/nhac/nen-3.mp3"], i:0, bat:false, tam:false};
+function ganNhac(){ var a = $("#nhac-nen"); if (!a.getAttribute("src")){ a.src = NHAC.ds[NHAC.i]; a.volume = .6; } return a; }
+function veNutNhac(){ var b = $("#nut-nhac"); if (!b) return; b.classList.toggle("dang", NHAC.bat && !NHAC.tam); b.classList.toggle("o-cong", $("#cong").style.display !== "none" && getComputedStyle($("#cong")).display !== "none"); }
+function batNhac(tuDong){
+  try { if (tuDong && localStorage.getItem("nhaminh_nhac") === "tat") return; } catch(e){}
+  var a = ganNhac(); NHAC.bat = true; NHAC.tam = false;
+  var p = a.play(); if (p && p.catch) p.catch(function(){ NHAC.bat = false; veNutNhac(); });
+  veNutNhac();
+}
+function tatNhac(){ $("#nhac-nen").pause(); NHAC.bat = false; NHAC.tam = false; veNutNhac(); }
+function tamDungNhac(){ if (NHAC.bat && !NHAC.tam){ $("#nhac-nen").pause(); NHAC.tam = true; veNutNhac(); } }
+function tiepNhac(){ if (NHAC.bat && NHAC.tam){ NHAC.tam = false; var p = $("#nhac-nen").play(); if (p && p.catch) p.catch(function(){}); veNutNhac(); } }
+(function(){
+  var a = $("#nhac-nen"), b = $("#nut-nhac");
+  a.addEventListener("ended", function(){ NHAC.i = (NHAC.i + 1) % NHAC.ds.length; a.src = NHAC.ds[NHAC.i]; a.volume = .6; if (NHAC.bat && !NHAC.tam){ var p = a.play(); if (p && p.catch) p.catch(function(){}); } });
+  b.onclick = function(){
+    b.classList.remove("moi");
+    if (NHAC.bat && !NHAC.tam){ tatNhac(); try{ localStorage.setItem("nhaminh_nhac","tat"); }catch(e){} }
+    else { try{ localStorage.removeItem("nhaminh_nhac"); }catch(e){} batNhac(false); }
+  };
+  var v = $("#den-video");
+  v.addEventListener("play", tamDungNhac);
+  v.addEventListener("pause", tiepNhac);
+  v.addEventListener("ended", tiepNhac);
+  v.addEventListener("emptied", tiepNhac);
+  veNutNhac();
+  var anDi = false;
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ if (NHAC.bat && !NHAC.tam){ tamDungNhac(); anDi = true; } }
+    else if (anDi){ anDi = false; tiepNhac(); }
+  });
+})();
 /* ===== MÁY CHIẾU KỶ NIỆM ===== */
 var CHIEU = {ds:[], i:0, t:null, dung:false, lop:0};
 function dsChieu(alb){
@@ -1740,12 +1790,12 @@ function dsChieu(alb){
 function chieu(alb){
   var ds = dsChieu(alb); if (!ds.length) return;
   CHIEU.ds = ds; CHIEU.i = 0; CHIEU.dung = false;
-  $("#chieu").classList.add("on"); $("#chieu").classList.remove("dung"); document.body.style.overflow = "hidden";
+  $("#chieu").classList.add("on"); $("#chieu").classList.remove("dung"); document.body.style.overflow = "hidden"; $("#nut-nhac").classList.add("o-chieu");
   history.pushState({lop:"chieu"}, "", location.hash || "#kn");
   ["#ch-a","#ch-b"].forEach(function(k){ var e=$(k); e.className="lop"; e.style.backgroundImage=""; });
   hienChieu();
 }
-function dongChieu(){ clearTimeout(CHIEU.t); $("#chieu").classList.remove("on"); document.body.style.overflow=""; }
+function dongChieu(){ clearTimeout(CHIEU.t); $("#nut-nhac").classList.remove("o-chieu"); $("#chieu").classList.remove("on"); document.body.style.overflow=""; }
 function hienChieu(){
   clearTimeout(CHIEU.t);
   var h = CHIEU.ds[CHIEU.i]; if (!h) return;
@@ -1949,7 +1999,7 @@ function buocMot(){
     + '<input type="hidden" id="vs-ng"><input type="hidden" id="vs-th">'
     + '<div class="lo-sai" id="vs-loi"></div><div class="kq-sao" id="vs-kq"></div>'
     + '<button class="lien-ket2" id="vs-ve-nha">Không nhớ ngày sinh? Tìm theo nhà</button></div>';
-  $("#vs-bat").onclick = buocHai;
+  $("#vs-bat").onclick = function(){ batNhac(true); buocHai(); };
   $("#vs-ve-nha").onclick = buocHai;
   function veNgay(){
     var h = ''; for (var i=1;i<=31;i++) h += '<button data-ng="'+i+'"'+(+$("#vs-ng").value===i?' class="chon"':'')+'>'+i+'</button>';
@@ -1974,6 +2024,7 @@ function buocMot(){
   $("#hien-ng").onclick = veNgay;
   $("#hien-th").onclick = function(){ if ($("#vs-ng").value) veThang(); };
   $("#vs-mo-ns").onclick = function(){
+    batNhac(true);
     $("#loi-ds").style.display = "none"; $("#the-sao").style.display = "";
     veNgay(); $("#the-sao").scrollIntoView({behavior:"smooth", block:"end"});
   };
@@ -2097,7 +2148,7 @@ function buocBon(id, nha){
 }
 function vaoNha(id){
   BAN = id; luu("nhaminh_ban", id);
-  $("#cong").style.display = "none";
+  $("#cong").style.display = "none"; veNutNhac();
   $("#g-a").value = id;
   veHet(); veDau(true);
   window.scrollTo(0,0);
