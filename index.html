@@ -316,6 +316,58 @@ header.dau{overflow:hidden}
 .goc-chu{text-align:center;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9a45e;opacity:.8;margin-top:6px}
 #cong .cay2{margin:12px auto 0}
 .lien-ket{border:0;background:none;color:#e9c977;text-decoration:underline;font-size:13px;margin-top:10px;opacity:.85}
+
+/* ===== KỶ NIỆM KIỂU ĐIỆN ẢNH ===== */
+.trailer{position:relative;height:clamp(240px,62vw,420px);border-radius:22px;overflow:hidden;background:#140d0a;margin:4px 0 18px;box-shadow:0 18px 40px -20px rgba(30,15,5,.6);cursor:pointer;isolation:isolate}
+.trailer .lop{position:absolute;inset:0;background:#140d0a center 30%/cover no-repeat;opacity:0;transition:opacity 1.4s ease}
+.trailer .lop.hien{opacity:1}
+.trailer .lop.kb1{animation:kb1 7s ease-out both}.trailer .lop.kb2{animation:kb2 7s ease-out both}.trailer .lop.kb3{animation:kb3 7s ease-out both}.trailer .lop.kb4{animation:kb4 7s ease-out both}
+@keyframes kb1{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-2%,-2%)}}
+@keyframes kb2{from{transform:scale(1.16) translate(2%,1%)}to{transform:scale(1.03) translate(0,0)}}
+@keyframes kb3{from{transform:scale(1.04) translate(2%,0)}to{transform:scale(1.15) translate(-2%,1%)}}
+@keyframes kb4{from{transform:scale(1.14) translate(-1%,2%)}to{transform:scale(1.03) translate(1%,-1%)}}
+.trailer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,13,10,.15) 0%,rgba(20,13,10,0) 30%,rgba(20,13,10,.35) 60%,rgba(20,13,10,.92) 100%)}
+.trailer::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,248,239,.0) 0 10px,rgba(255,248,239,.18) 10px 16px);opacity:.5}
+.trailer .tl-chu{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 18px 16px;color:#fbf0d2}
+.trailer .tl-nhan{display:inline-block;font:700 10.5px 'Be Vietnam Pro',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#1a0f0b;background:#e9c977;padding:3px 10px;border-radius:20px}
+.trailer h3{font-family:Lora,serif;font-size:clamp(22px,6vw,34px);line-height:1.15;margin:8px 0 4px;color:#fff8ef;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.trailer .tl-so{font-size:13px;opacity:.85}
+.trailer .tl-dong{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.trailer .tl-dang{font-size:12px;color:#e9c977;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s}
+.nut-chieu{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:30px;padding:10px 18px;font:700 14px 'Be Vietnam Pro',sans-serif;background:#e9c977;color:#1a0f0b;box-shadow:0 8px 22px -8px rgba(233,201,119,.7);cursor:pointer;flex:none}
+.nut-chieu::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.nut-chieu.mo{background:rgba(255,248,239,.14);color:#fbf0d2;border:1px solid rgba(255,248,239,.3);box-shadow:none}
+.chuong{display:flex;align-items:center;gap:12px;margin:22px 0 12px;font:700 13px 'Be Vietnam Pro',sans-serif;letter-spacing:3px;color:var(--dat)}
+.chuong b{font-family:Lora,serif;font-size:26px;letter-spacing:0;color:var(--muc)}
+.chuong::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--vien),transparent)}
+.chuong:first-of-type{margin-top:4px}
+.poster{position:relative;min-height:clamp(230px,60vw,380px);border-radius:22px;overflow:hidden;background:#140d0a center 30%/cover no-repeat;margin:6px 0 12px;display:flex;align-items:flex-end;color:#fff8ef;box-shadow:0 18px 40px -20px rgba(30,15,5,.6)}
+.poster::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,10,.1),rgba(20,13,10,.2) 40%,rgba(20,13,10,.9))}
+.poster .po-chu{position:relative;padding:18px;width:100%}
+.poster .po-nam{font:700 11px 'Be Vietnam Pro',sans-serif;letter-spacing:3px;color:#e9c977;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.poster h3{font-family:Lora,serif;font-size:clamp(22px,6.4vw,34px);line-height:1.15;margin:6px 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.poster .po-meta{font-size:13px;opacity:.85;margin-bottom:12px}
+.po-mo{margin:0 0 12px}
+/* máy chiếu */
+#chieu{position:fixed;inset:0;z-index:300;background:#000;display:none;color:#fff;overflow:hidden;touch-action:manipulation}
+#chieu.on{display:block}
+#chieu .lop{position:absolute;inset:0;background:#000 center/contain no-repeat;opacity:0;transition:opacity 1.2s ease}
+#chieu .lop.hien{opacity:1}
+#chieu .lop.kb1{animation:kb1 6s ease-out both}#chieu .lop.kb2{animation:kb2 6s ease-out both}#chieu .lop.kb3{animation:kb3 6s ease-out both}#chieu .lop.kb4{animation:kb4 6s ease-out both}
+#chieu .ch-mo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 65%,rgba(0,0,0,.8));pointer-events:none}
+#chieu .ch-tren{position:absolute;left:0;right:0;top:0;padding:12px 14px;display:flex;gap:10px;align-items:center}
+#chieu .ch-vach{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+#chieu .ch-vach i{display:block;height:100%;width:0;background:#e9c977}
+#chieu .ch-dem{font:600 12px 'Be Vietnam Pro',sans-serif;opacity:.8;min-width:44px;text-align:right}
+#chieu button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:40px;height:40px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+#chieu .ch-duoi{position:absolute;left:0;right:0;bottom:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));pointer-events:none}
+#chieu .ch-album{font:700 11px 'Be Vietnam Pro',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e9c977}
+#chieu .ch-ghi{font-family:Lora,serif;font-size:clamp(18px,5vw,26px);margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:opacity .5s}
+#chieu .ch-trai,#chieu .ch-phai{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:24px}
+#chieu .ch-trai{left:10px}#chieu .ch-phai{right:10px}
+#chieu .ch-dung{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;font-size:30px;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#chieu.dung .ch-dung{opacity:1}
+@media (prefers-reduced-motion: reduce){.trailer .lop,#chieu .lop{animation:none!important}}
 /* ===== BẦU TRỜI SAO ===== */
 /* nhịp sao: hai vì sao */
 .troi{position:relative}
@@ -827,6 +879,11 @@ details.goi-y .cau-hoi{margin-top:8px}
 
 <footer>Nhà mình · Chung một gốc · cập nhật 19/12/2026<br>Thiếu ai, sai gì, nhắn vào nhóm để bổ sung.</footer>
 
+<div id="chieu" aria-hidden="true"><div class="lop" id="ch-a"></div><div class="lop" id="ch-b"></div><div class="ch-mo"></div>
+<div class="ch-tren"><div class="ch-vach"><i id="ch-vach"></i></div><span class="ch-dem" id="ch-dem"></span><button id="ch-dong" aria-label="Đóng">×</button></div>
+<button class="ch-trai" id="ch-trai" aria-label="Ảnh trước">‹</button><button class="ch-phai" id="ch-phai" aria-label="Ảnh sau">›</button>
+<button class="ch-dung" tabindex="-1" aria-hidden="true">❚❚</button>
+<div class="ch-duoi"><div class="ch-album" id="ch-album"></div><div class="ch-ghi" id="ch-ghi"></div></div></div>
 <div id="den"><button class="dong-den" id="den-dong">×</button><div class="khung"><img id="den-anh" alt=""><video id="den-video" controls playsinline preload="none"></video><form id="den-khoa" autocomplete="off"><div style="font-size:28px">🔒</div><b>Video riêng tư</b><small>Nhập mã để xem</small><input id="den-ma" type="password" inputmode="numeric" maxlength="8" aria-label="Mã xem video"><button type="submit">Mở video</button><div class="loi" id="den-loi"></div></form><button class="nut truoc" id="den-truoc">‹</button><button class="nut sau" id="den-sau">›</button></div><div class="chu-den" id="den-chu"></div></div>
 <div id="hoso"><div class="hop" id="hoso-hop"></div></div>
 
@@ -1666,6 +1723,82 @@ function veBauTroi(noi, toi, dong){
   noi.classList.toggle("dong", !!dong);
   nhipSao(noi, (noi.id === "cay-vao" && toi) ? "-" : toi, dong, co);
 }
+
+/* ===== MÁY CHIẾU KỶ NIỆM ===== */
+var CHIEU = {ds:[], i:0, t:null, dung:false, lop:0};
+function dsChieu(alb){
+  var ra = [], ds = alb ? [alb] : ALBUM.concat(CHUYEN_DI).slice().sort(function(x,y){ return (x.sx||0)-(y.sx||0); });
+  ds.forEach(function(a){ (a.anh||[]).forEach(function(h){ if (!h.v && !h.khoa) ra.push({f:h.f, ghi:h.ghi||"", al:a.ten}); }); });
+  return ra;
+}
+function chieu(alb){
+  var ds = dsChieu(alb); if (!ds.length) return;
+  CHIEU.ds = ds; CHIEU.i = 0; CHIEU.dung = false;
+  $("#chieu").classList.add("on"); $("#chieu").classList.remove("dung"); document.body.style.overflow = "hidden";
+  history.pushState({lop:"chieu"}, "", location.hash || "#kn");
+  ["#ch-a","#ch-b"].forEach(function(k){ var e=$(k); e.className="lop"; e.style.backgroundImage=""; });
+  hienChieu();
+}
+function dongChieu(){ clearTimeout(CHIEU.t); $("#chieu").classList.remove("on"); document.body.style.overflow=""; }
+function hienChieu(){
+  clearTimeout(CHIEU.t);
+  var h = CHIEU.ds[CHIEU.i]; if (!h) return;
+  CHIEU.lop = 1 - CHIEU.lop;
+  var moi = $(CHIEU.lop ? "#ch-b" : "#ch-a"), cu = $(CHIEU.lop ? "#ch-a" : "#ch-b");
+  var kb = ["kb1","kb2","kb3","kb4"][CHIEU.i % 4];
+  var gan = nguonAnh(h.f), lon = nguonAnh(h.f, true);
+  moi.style.backgroundImage = 'url("'+gan+'")';
+  var pre = new Image(); pre.onload = function(){ if (CHIEU.ds[CHIEU.i] === h) moi.style.backgroundImage = 'url("'+lon+'")'; }; pre.src = lon;
+  moi.className = "lop hien " + kb; cu.className = cu.className.replace(" hien","");
+  var g = $("#ch-ghi"); g.style.opacity = 0;
+  setTimeout(function(){ g.textContent = h.ghi; $("#ch-album").textContent = h.al; g.style.opacity = 1; }, 350);
+  $("#ch-dem").textContent = (CHIEU.i+1) + "/" + CHIEU.ds.length;
+  var v = $("#ch-vach"); v.style.transition = "none"; v.style.width = (CHIEU.i/CHIEU.ds.length*100)+"%";
+  requestAnimationFrame(function(){ v.style.transition = "width 5s linear"; v.style.width = ((CHIEU.i+1)/CHIEU.ds.length*100)+"%"; });
+  var sau = CHIEU.ds[CHIEU.i+1]; if (sau){ var p2 = new Image(); p2.src = nguonAnh(sau.f, true); }
+  if (!CHIEU.dung) CHIEU.t = setTimeout(function(){ if (CHIEU.i < CHIEU.ds.length-1){ CHIEU.i++; hienChieu(); } else { CHIEU.dung = true; $("#chieu").classList.add("dung"); } }, 5000);
+}
+function buocChieu(d){ var n = CHIEU.i + d; if (n < 0 || n >= CHIEU.ds.length) return; CHIEU.i = n; hienChieu(); }
+(function(){
+  $("#ch-dong").onclick = function(e){ e.stopPropagation(); history.back(); };
+  $("#ch-trai").onclick = function(e){ e.stopPropagation(); buocChieu(-1); };
+  $("#ch-phai").onclick = function(e){ e.stopPropagation(); buocChieu(1); };
+  $("#chieu").onclick = function(){
+    CHIEU.dung = !CHIEU.dung; $("#chieu").classList.toggle("dung", CHIEU.dung);
+    if (CHIEU.dung){ clearTimeout(CHIEU.t); var v=$("#ch-vach"), w=getComputedStyle(v).width; v.style.transition="none"; v.style.width=w; }
+    else { if (CHIEU.i >= CHIEU.ds.length-1) CHIEU.i = 0; hienChieu(); }
+  };
+  var x0 = null;
+  $("#chieu").addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  $("#chieu").addEventListener("touchend", function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50){ e.preventDefault(); buocChieu(dx < 0 ? 1 : -1); } });
+  document.addEventListener("keydown", function(e){ if (!$("#chieu").classList.contains("on")) return; if (e.key==="ArrowRight") buocChieu(1); else if (e.key==="ArrowLeft") buocChieu(-1); else if (e.key==="Escape") history.back(); });
+  document.addEventListener("visibilitychange", function(){ if (document.hidden && $("#chieu").classList.contains("on") && !CHIEU.dung) $("#chieu").click(); });
+})();
+/* Trailer đầu tab Kỷ niệm */
+var TRAILER = {t:null, i:0, lop:0};
+function veTrailer(noi){
+  clearTimeout(TRAILER.t);
+  var ds = ALBUM.concat(CHUYEN_DI).slice().sort(function(x,y){ return (y.sx||0)-(x.sx||0); }).map(function(a){ return {f:a.bia || (a.anh[0]&&a.anh[0].f), a:a}; }).filter(function(x){ return x.f; });
+  var nA = 0, nV = 0, nam = [];
+  ALBUM.concat(CHUYEN_DI).forEach(function(a){ (a.anh||[]).forEach(function(h){ if (h.v) nV++; else nA++; }); var y = String(a.sx||"").slice(0,4); if (y && nam.indexOf(y)<0) nam.push(y); });
+  nam.sort();
+  var o = document.createElement("div"); o.className = "trailer"; o.setAttribute("role","button");
+  o.innerHTML = '<div class="lop"></div><div class="lop"></div><div class="tl-chu"><span class="tl-nhan">Kỷ niệm nhà mình</span><h3>Những ngày mình bên nhau</h3><div class="tl-so">'+(nam.length>1?nam[0]+' – '+nam[nam.length-1]+' · ':'')+ds.length+' dịp · '+nA+' ảnh · '+nV+' video</div><div class="tl-dong"><span class="tl-dang"></span><button class="nut-chieu" type="button">Chiếu tất cả</button></div></div>';
+  noi.insertBefore(o, noi.firstChild);
+  var lops = o.querySelectorAll(".lop"), dang = o.querySelector(".tl-dang");
+  o.querySelector(".nut-chieu").onclick = function(e){ e.stopPropagation(); chieu(null); };
+  o.onclick = function(){ var x = ds[TRAILER.i]; if (x){ ALB_MO = x.a.id; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); } };
+  function buoc(){
+    if (!o.isConnected) return;
+    var x = ds[TRAILER.i % ds.length]; TRAILER.lop = 1 - TRAILER.lop;
+    var l = lops[TRAILER.lop], c = lops[1-TRAILER.lop];
+    l.style.backgroundImage = 'url("'+nguonAnh(x.f, innerWidth >= 700)+'")'; l.className = "lop hien kb" + (1 + TRAILER.i % 4); c.className = c.className.replace(" hien","");
+    dang.style.opacity = 0; setTimeout(function(){ dang.textContent = "▸ " + x.a.ten; dang.style.opacity = .95; }, 400);
+    var k = ds[(TRAILER.i+1) % ds.length]; if (k){ var p = new Image(); p.src = nguonAnh(k.f, innerWidth >= 700); }
+    TRAILER.t = setTimeout(function(){ TRAILER.i = (TRAILER.i + 1) % ds.length; buoc(); }, document.hidden ? 15000 : 5000);
+  }
+  if (ds.length){ TRAILER.i = TRAILER.i % ds.length; buoc(); }
+}
 /* Ảnh lớn: hiện ngay ảnh nhỏ (mờ nhẹ), tải xong ảnh lớn thì thay vào cho nét */
 function taiAnhDen(im, f){
   var lo = nguonAnh(f, true); im.dataset.f = f;
@@ -2287,38 +2420,50 @@ function veAnh(){
     var cd = CHUYEN_DI.filter(function(x){ return x.id===ALB_MO; })[0];
     if (cd){
       var so = 0; cd.ds.forEach(function(n){ so += n[1].length; });
-      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="sk-dau" style="margin-top:6px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div><h2>🌊 '+cd.ten+'</h2><div class="chips"><span>📅 '+cd.ngay+'</span><span>📍 '+cd.noi+'</span><span>⏱ '+cd.dai+'</span></div></div>'
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="sk-dau" style="margin-top:6px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.85">Chuyến đi của đại gia đình</div><h2>🌊 '+cd.ten+'</h2><div class="chips"><span>📅 '+cd.ngay+'</span><span>📍 '+cd.noi+'</span><span>⏱ '+cd.dai+'</span></div>'+(cd.anh.length?'<div style="margin-top:14px"><button class="nut-chieu" id="po-chieu" type="button">Chiếu chuyến đi</button></div>':'')+'</div>'
         + '<div class="sk-so" style="grid-template-columns:repeat(2,1fr)"><div><b>'+cd.ds.length+'</b><span>Gia đình</span></div><div><b>'+so+'</b><span>Người đi</span></div></div>'
         + (cd.anh.length ? '<div class="luoi-anh" style="margin-bottom:14px">'+cd.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd'+(h.khoa?' khoa':'')+'"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')"></button>'; }).join("")+'</div>' : '')
         + '<div class="luoi sk">'+veSS(cd.ds)+'</div>';
       $("#ve-album").onclick = veDsAlbum;
       var la = noi.querySelector(".luoi-anh"); if (la) la.onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(cd, +b.dataset.i); };
+      if ($("#po-chieu")) $("#po-chieu").onclick = function(){ chieu(cd); };
       return;
     }
     var a = ALBUM.filter(function(x){ return x.id===ALB_MO; })[0];
     if (a){
-      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="the" style="margin-top:6px"><b style="font-family:Lora,serif;font-size:19px;color:var(--muc)">'+a.ten+'</b><div style="color:var(--mo);font-size:13px">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(a.mo?'<div style="margin-top:8px">'+a.mo+'</div>':'')+'</div><div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd'+(h.khoa?' khoa':'')+'"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
+      var biaA = a.bia || (a.anh[0] && a.anh[0].f), coAnh = a.anh.some(function(h){ return !h.v && !h.khoa; });
+      noi.innerHTML = '<button class="ve-album" id="ve-album">‹ Tất cả kỷ niệm</button><div class="poster" style="background-image:url(\''+nguonAnh(biaA)+'\')"><div class="po-chu"><div class="po-nam">'+String(a.sx||"").slice(0,4)+'</div><h3>'+a.ten+'</h3><div class="po-meta">'+[a.ngay,a.noi,demAnh(a)].filter(Boolean).join(" · ")+'</div>'+(coAnh?'<button class="nut-chieu" id="po-chieu" type="button">Chiếu album</button>':'')+'</div></div>'+(a.mo?'<div class="the po-mo">'+a.mo+'</div>':'')+'<div class="luoi-anh">'+a.anh.map(function(h,i){ return '<button data-i="'+i+'"'+(h.v?' class="vd'+(h.khoa?' khoa':'')+'"':'')+' style="background-image:url(\''+nguonAnh(h.f)+'\')" aria-label="'+(h.v?'Video ':'Ảnh ')+(i+1)+'"></button>'; }).join("")+'</div>';
       $("#ve-album").onclick = veDsAlbum;
       noi.querySelector(".luoi-anh").onclick = function(e){ var b=e.target.closest("button"); if (b) moDen(a, +b.dataset.i); };
+      if ($("#po-chieu")) $("#po-chieu").onclick = function(){ chieu(a); };
       return;
     }
     ALB_MO = null;
   }
   var tat = ALBUM.map(function(a){ return {k:"a", o:a}; }).concat(CHUYEN_DI.map(function(c){ return {k:"c", o:c}; }));
   tat.sort(function(x,y){ return (y.o.sx||0) - (x.o.sx||0); });
-  noi.innerHTML = '<div class="ds-album">'+tat.map(function(t){
+  var namTr = null;
+  noi.innerHTML = '<div class="ds-album-k">'+tat.map(function(t){
+    var y = String(t.o.sx||"").slice(0,4), dau = "";
+    if (y !== namTr){ dau = (namTr ? '</div>' : '') + '<div class="chuong">NĂM <b>'+(y||"Khác")+'</b></div><div class="ds-album">'; namTr = y; }
+    return dau + theAlbum(t);
+  }).join("")+'</div></div>';
+  veTrailer(noi);
+  noi.querySelector(".ds-album-k").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
+}
+function theAlbum(t){
+  {
     var a = t.o;
     if (t.k === "a"){
       var bia = a.bia || (a.anh[0] && a.anh[0].f);
       var nv = a.anh.filter(function(h){ return h.v; }).length, nm = String(a.sx||"").slice(0,4);
-      return '<button class="album" data-a="'+a.id+'"><div class="bia-k"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div>'+(nm?'<span class="nam">'+nm+'</span>':'')+(nv?'<span class="so-vd">▶ '+nv+'</span>':'')+'</div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+'</small></div></button>';
+      return '<button class="album" data-a="'+a.id+'"><div class="bia-k"><div class="bia" style="background-image:url(\''+nguonAnh(bia)+'\')"></div>'+(nv?'<span class="so-vd">▶ '+nv+'</span>':'')+'</div><div class="chu"><b>'+a.ten+'</b><small>'+[a.ngay,demAnh(a)].filter(Boolean).join(" · ")+'</small></div></button>';
     }
     var so = 0; a.ds.forEach(function(n){ so += n[1].length; });
     var bc = a.bia || (a.anh[0] && a.anh[0].f);
     var nv2 = a.anh.filter(function(h){ return h.v; }).length;
-    return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia-k"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div>'+(a.sx?'<span class="nam">'+String(a.sx).slice(0,4)+'</span>':'')+(nv2?'<span class="so-vd">▶ '+nv2+'</span>':'')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
-  }).join("")+'</div>';
-  noi.querySelector(".ds-album").onclick = function(e){ var b=e.target.closest(".album"); if (!b) return; ALB_MO=b.dataset.a; veAnh(); history.pushState({}, "", "#kn/"+ALB_MO); window.scrollTo({top:$("#kn").offsetTop-60,behavior:"smooth"}); };
+    return '<button class="album chuyen" data-a="'+a.id+'"><div class="bia-k"><div class="bia"'+(bc?' style="background-image:url(\''+nguonAnh(bc)+'\')"':'')+'>'+(bc?'':'🌊')+'</div>'+(nv2?'<span class="so-vd">▶ '+nv2+'</span>':'')+'</div><div class="chu"><b>🌊 '+a.ten+'</b><small>'+a.ngay.replace(/\s/g,"")+' · '+so+' người'+(a.anh.length?' · '+demAnh(a):'')+'</small></div></button>';
+  }
 }
 /* ẢNH ĐẠI DIỆN của cả nhà — hiện to nhất ở trang chủ */
 var DAI_DIEN = { album:"tat-nien-2026", f:"2026-01-18-tat-nien-chung.jpg", bia:"2026-01-18-tat-nien-chung-bia.jpg", ten:"Cả nhà mình, chung một khung hình", chu:"Tất niên 18/1/2026" };
@@ -2398,6 +2543,7 @@ function lapDen(){
 }
 
 window.addEventListener("popstate", function(){
+  if ($("#chieu").classList.contains("on")){ dongChieu(); return; }
   if ($("#den").classList.contains("on")){ dongDen(); return; }
   if ($("#hoso").classList.contains("on")){ $("#hoso").classList.remove("on"); return; }
   var h = location.hash.slice(1).split("/"), t = TAB.indexOf(h[0]) >= 0 ? h[0] : "chu";
